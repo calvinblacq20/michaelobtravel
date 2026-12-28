@@ -209,8 +209,9 @@
     });
     /* e. the hero photo moves at half speed */
     $$('.hero__bg', c).forEach(el => {
+      const box = el.parentElement;
       movers.push(() => {
-        el.style.transform = roomy.matches && scrollY < innerHeight * 1.2 ? `translate3d(0,${(scrollY * 0.5).toFixed(1)}px,0)` : '';
+        el.style.transform = roomy.matches && scrollY < box.offsetHeight ? `translate3d(0,${(scrollY * 0.5).toFixed(1)}px,0)` : '';
         return false;
       });
     });
