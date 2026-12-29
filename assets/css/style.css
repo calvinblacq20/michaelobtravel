@@ -242,9 +242,12 @@ html.is-locked,html.is-locked body{overflow:hidden} html.is-locked body{padding-
 .trail__in{position:sticky;top:0;height:100vh;overflow:hidden;--p:0}
 .trail__side{position:absolute;top:86px;bottom:40px;width:calc((100% - 80px - 54px)*.3);display:grid;gap:27px;grid-template-rows:1fr 1fr;opacity:calc(1 - var(--p)*1.15)}
 .trail__side--l{left:40px;transform:translateX(calc(var(--p)*-90px))} .trail__side--r{right:40px;transform:translateX(calc(var(--p)*90px))}
-.trail__film{position:absolute;z-index:2;left:50%;top:calc(86px*(1 - var(--p)));transform:translateX(-50%);width:calc((100% - 134px)*.4*(1 - var(--p)) + 100%*var(--p));height:calc((100% - 126px)*(1 - var(--p)) + 100%*var(--p));background:var(--night)}
-/* The film: each photo is on for three and a half seconds with its own camera move and dissolves into the next one.
-   --n is its turn. One round is 2.8 seconds per photo, so with more or fewer than five photos change 14s, 5%, 20% and 25% too. */
+.trail__film{position:absolute;z-index:2;left:50%;top:calc(86px*(1 - var(--p)));transform:translateX(-50%);width:calc((100% - 134px)*.4*(1 - var(--p)) + 100%*var(--p));height:calc((100% - 126px)*(1 - var(--p)) + 100%*var(--p));overflow:hidden;background:var(--night)}
+/* The film is a video. Without scripts, and where a phone does not let it start ("is-photos", see site.js), the photos in ".film" move
+   instead: each is on for three and a half seconds with its own camera move and dissolves into the next one. --n is its turn.
+   One round is 2.8 seconds per photo, so with more or fewer than five photos change 14s, 5%, 20% and 25% too. */
+.film__v{display:none;position:absolute;z-index:0;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover;object-position:45% 66%}
+.js .trail__film:not(.is-photos) .film{display:none} .js .trail__film:not(.is-photos) .film__v{display:block}
 .film{position:absolute;z-index:0;inset:0;overflow:hidden}
 .film li{position:absolute;inset:0;opacity:0;visibility:hidden;animation:film-on 14s linear calc(var(--n)*2.8s - .7s) infinite,film-top 14s linear calc(var(--n)*2.8s - .7s) infinite} .film li:first-child{opacity:1;visibility:visible}
 .film img{width:100%;height:100%;object-fit:cover;transform:scale(1.064);will-change:transform;animation:cam-in 14s linear calc(var(--n)*2.8s - .7s) infinite} .film li:nth-child(even) img{animation-name:cam-left} .film li:nth-child(3) img{animation-name:cam-out} .film li:nth-child(5) img{animation-name:cam-right}
@@ -255,14 +258,19 @@ html.is-locked,html.is-locked body{overflow:hidden} html.is-locked body{padding-
 @keyframes film-top{0%,5%{visibility:visible;z-index:2} 5.01%,25%{visibility:visible;z-index:1} 25.01%,100%{visibility:hidden;z-index:0}}
 @keyframes cam-in{0%{transform:scale(1.03)} 25%,100%{transform:scale(1.2)}} @keyframes cam-out{0%{transform:scale(1.22)} 25%,100%{transform:scale(1.04)}}
 @keyframes cam-left{0%{transform:scale(1.18) translateX(6.5%)} 25%,100%{transform:scale(1.18) translateX(-6.5%)}} @keyframes cam-right{0%{transform:scale(1.18) translateX(-6.5%)} 25%,100%{transform:scale(1.18) translateX(6.5%)}}
+/* A shade behind the line of text. On the video it stays low, so the ride keeps its colours. */
 .trail__film::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.2),rgba(0,0,0,.8));opacity:var(--p)}
+.js .trail__film:not(.is-photos)::before{background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.5) 83%,rgba(0,0,0,.56))}
 .trail__film::after{content:"";position:absolute;z-index:1;inset:25px;border:1px solid rgba(255,255,255,.3);pointer-events:none}
 .say{display:flex;align-items:flex-start;gap:12px;color:#fff}
 .say p{font-family:var(--serif);font-size:42px;line-height:52px;letter-spacing:normal;text-wrap:balance} .keep{display:inline-block}
-.trail .say{position:absolute;z-index:2;right:24px;bottom:115px;max-width:653px;opacity:calc((var(--p) - .8)*5);transform:translateY(calc((1 - var(--p))*120px))}
+.trail .say{position:absolute;z-index:2;right:64px;bottom:min(115px,9.5vh);opacity:calc((var(--p) - .8)*5);transform:translateY(calc((1 - var(--p))*120px))}
+@media (min-width:810px){.trail .say p{white-space:nowrap}}
 .trail__play{position:absolute;z-index:3;right:40px;top:92px;width:44px;height:44px;border:1px solid rgba(255,255,255,.4);border-radius:50%;color:#fff;display:grid;place-items:center;background:rgba(30,17,8,.35)}
 html:not(.js) :is(.trail__play,.more,.picks){display:none} .trail__play svg{width:14px;height:14px} .trail__play .i-play,.is-paused .i-stop{display:none} .is-paused .i-play{display:block}
 .trail__play .ring{position:absolute;inset:-1px;width:44px;height:44px;transform:rotate(-90deg);stroke-width:2;stroke-dasharray:132;stroke-dashoffset:132} .ring circle{animation:ring 14s linear infinite} @keyframes ring{from{stroke-dashoffset:132} to{stroke-dashoffset:0}}
+/* With the video, site.js turns the ring. Around the photos it only runs where the button stops them. */
+.js .trail__film:not(.is-photos) .ring circle,.film:not(.is-still)~.is-paused .ring circle{animation:none}
 
 .notes{overflow:hidden}
 .notes__run{display:flex;width:max-content;margin-top:62px;transform:translateX(var(--x,0));transition:transform var(--tslide) var(--eslide);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -514,7 +522,7 @@ html.is-wiping body{animation:wipe .4s cubic-bezier(.27,0,.51,1) both}
   .card{gap:16px} .card__pic{height:241px} .card__txt p{margin-top:12px} .card__meta{flex-direction:column;gap:4px;margin-top:4px} .more{margin:36px 0 0} .more .lnk{font-size:16px;line-height:25.6px;letter-spacing:.32px}
   .stats{--lh:58px} .stats li{gap:16px} .stats b{font-size:50px} .stats sup{font-size:28px;line-height:34px}
   .steps{gap:20px} .step__txt{padding:24px 20px 0 16px;gap:12px}
-  .trail .say,.cta .say{right:9px;bottom:100px;max-width:581px}
+  .trail .say{right:48px} .cta .say{right:9px;bottom:100px;max-width:581px}
   .notes__c{padding:44px 44px 40px}
   .orbit{height:1100px;--r:440px;--s:160px} .orbit__wheel svg{width:66px;height:66px} .orbit__txt{max-width:520px}
   .offer{gap:30px} .offer__top{flex-direction:column;align-items:flex-start;gap:16px} .offer__thumbs{gap:20px}
