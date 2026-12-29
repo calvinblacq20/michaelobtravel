@@ -35,8 +35,8 @@
      Each place: its width in % of the screen and its shape (width : height) on phones, on phones held sideways
      and small tablets, and on tablets; then its width and height on computers */
   const PLACE = {
-    card: [42, .96, 29, .96, 45, 1.42, 695, 554], more: [42, .96, 29, .96, 30, .95, 465, 400], first: [42, .94, 45, 1.61, 43, 1.57, 720, 457], second: [42, .94, 45, 1.61, 43, .93, 467, 500],
-    alone: [88, 1.72, 91, 1.85, 94, 2.24, 1450, 647], broad: [88, 1.72, 91, 1.85, 43, .85, 640, 380], reel: [88, 1.6, 91, 1.85, 94, 1.99, 1450, 792]
+    card: [88, 1.24, 46, 1.24, 45, 1.42, 695, 554], more: [88, 1.24, 46, 1.24, 30, .95, 465, 400], first: [88, 1.58, 46, 1.61, 43, 1.57, 720, 457], second: [88, 1.58, 46, 1.61, 43, .93, 467, 500],
+    alone: [88, 1.58, 94, 1.85, 94, 2.24, 1450, 647], broad: [88, 1.58, 94, 1.85, 43, .85, 640, 380], reel: [88, 1.52, 94, 1.85, 94, 1.99, 1450, 792]
   };
   const shape = name => { const s = SIZES[name] || [1, 1]; return s[0] / s[1]; };
   const fit = (name, place) => {
@@ -47,7 +47,7 @@
   const picture = (name, o = {}) => {
     const p = PICS[name] || ['', '50% 50%'], set = copies(name), [small, at, broad] = (o.phone || '').split('@');
     const img = `<img src="assets/img/${name}.jpg"${set ? ` srcset="${set}" sizes="${o.place === 'top' ? across(name, 600) : fit(name, o.place)}"` : ''} alt="${esc(o.alt === undefined ? p[0] : o.alt)}" style="object-position:${o.pos || p[1]};${small ? `--p:${at || PICS[small][1]}${broad ? `;--q:${broad === 'wide' ? o.pos : broad}` : ''}` : ''}" loading="${o.eager ? 'eager' : 'lazy'}" decoding="async" onerror="this.onerror=null;this.removeAttribute('srcset')">`;
-    return small ? `<picture><source media="(max-width:${broad === 'wide' ? 559.98 : 809.98}px)" srcset="${copies(small) || `assets/img/${small}.jpg`}" sizes="${across(small, 275)}">${img}</picture>` : img;
+    return small ? `<picture><source media="(max-width:${broad === 'wide' ? 559.98 : 809.98}px)" srcset="${copies(small) || `assets/img/${small}.jpg`}" sizes="${across(small, 355)}">${img}</picture>` : img;
   };
   /* Get the next photo ready before it slides in, so it never arrives empty */
   const loaded = im => !im || im.complete;
@@ -248,7 +248,8 @@
     if (arrive) new IntersectionObserver(l => run.classList.toggle('is-off', !l[l.length - 1].isIntersecting)).observe(run.parentElement);
   });
 
-  /* 8 The film: photos on the move, see ".film" in style.css. It rests while it is out of sight. ---- */
+  /* 8 The film: photos on the move, see ".film" in style.css. It plays by itself as soon as a good part of it has been
+     scrolled into view and its photos are there. Out of sight it goes back to the start. ------------------------------ */
   $$('.trail').forEach(box => {
     const film = $('.film', box), b = $('.trail__play', box);
     if (!film || !b) return;
@@ -257,9 +258,17 @@
       b.classList.toggle('is-paused', still); b.setAttribute('aria-label', still ? 'Play the film' : 'Pause the film');
     });
     if (!arrive) return;
-    new IntersectionObserver(l => film.classList.toggle('is-off', !l[l.length - 1].isIntersecting)).observe(film);
-    /* Fetch the photos a few screens early, so none of them arrives empty */
-    new IntersectionObserver((l, early) => { if (l.some(e => e.isIntersecting)) { $$('img', film).forEach(warm); early.disconnect(); } }, { rootMargin: '0px 0px 250% 0px' }).observe(film);
+    let ready = false, seen = false;
+    const play = () => film.classList.toggle('is-off', !(ready && seen));
+    play();
+    new IntersectionObserver(l => { const e = l[l.length - 1]; seen = e.isIntersecting && (seen || e.intersectionRatio > .3); play(); }, { threshold: [0, .15, .31, .5] }).observe(film);
+    /* Fetch the photos a few screens early, so none of them arrives empty. After six seconds the film starts with what it has. */
+    new IntersectionObserver((l, early) => {
+      if (!l.some(e => e.isIntersecting)) return;
+      early.disconnect();
+      const all = $$('img', film).map(im => { im.loading = 'eager'; return im.decode ? im.decode().catch(() => {}) : 0; });
+      Promise.race([Promise.all(all), new Promise(go => setTimeout(go, 6000))]).then(() => { ready = true; play(); });
+    }, { rootMargin: '0px 0px 250% 0px' }).observe(film);
   });
 
   /* 9 Notes: middle card in focus, neighbours peeking in ------------------- */
@@ -462,7 +471,7 @@
   const face = el => el.face || el;
   const show = el => {
     if (!el.face) return;
-    $('span', el.face).textContent = el.tagName === 'SELECT' ? el.selectedOptions[0].textContent : el.value ? nice(el.value) : (!roomy.matches && el.dataset.short) || el.dataset.none || 'Pick a date';
+    $('span', el.face).textContent = el.tagName === 'SELECT' ? el.selectedOptions[0].textContent : el.value ? nice(el.value) : el.dataset.none || 'Pick a date';
     el.face.classList.toggle('is-empty', !el.value);
   };
   if (fields.length) {
