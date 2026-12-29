@@ -26,10 +26,11 @@
     pin: svg(16, '<path d="M8 14.600S3 9.900 3 6.400a5 5 0 0 1 10 0c0 3.500-5 8.200-5 8.200z"/><circle cx="8" cy="6.400" r="1.700"/>'),
     quote: svg(40, '<path d="M18 9C10 11.500 5 17.800 5 25.400 5 29.600 7.700 32 11 32c3.200 0 5.700-2.400 5.700-5.600S14.500 21 11.600 21c-.6 0-1.300.1-1.600.2C10.700 17 14 13.300 18.800 11zM36 9c-8 2.500-13 8.800-13 16.400 0 4.200 2.700 6.600 6 6.600 3.200 0 5.700-2.400 5.700-5.600S32.500 21 29.600 21c-.6 0-1.300.1-1.600.2.7-4.200 4-7.900 8.800-10.200z"/>', 'fill="currentColor"')
   };
-  /* A photo in up to six sizes, 640 to 3840 px wide: the browser takes the smallest one that is still sharp on that screen */
+  /* A photo in up to four sizes: 540, 900 and 1200 wide and the original. The browser takes the one that is sharp on that screen.
+     The places below ask for a tenth more than they need, so no screen ever gets a copy that is too small. */
   const copies = name => {
-    const s = SIZES[name], one = (dir, w) => w ? `assets/img/${dir}${name}.jpg ${w}w` : '';
-    return s ? [one('s/', 640), one('m/', 900), one('l/', s[0] > 1100 && 1200), one('', s[0]), one('xl/', s[2]), one('4k/', s[3])].filter(Boolean).join(', ') : '';
+    const w = (SIZES[name] || [])[0], one = n => `assets/img/${n < w ? n + '/' : ''}${name}.jpg ${n}w`;
+    return w ? [540, w > 1000 && 900, w > 1500 && 1200, w].filter(Boolean).map(one).join(', ') : '';
   };
   /* How wide a photo has to be to fill its place: a wide photo in a tall place runs far over both sides.
      Each place: its width in % of the screen and its shape (width : height) on phones, on phones held sideways
@@ -40,10 +41,10 @@
   };
   const shape = name => { const s = SIZES[name] || [1, 1]; return s[0] / s[1]; };
   const fit = (name, place) => {
-    const a = shape(name), p = PLACE[place], part = k => `${Math.round(p[k] * Math.max(1, a / p[k + 1]))}vw`;
-    return `(max-width:559.98px) ${part(0)}, (max-width:809.98px) ${part(2)}, (max-width:1199.98px) ${part(4)}, ${Math.round(Math.max(p[6], p[7] * a) * .96)}px`;
+    const a = shape(name), p = PLACE[place], part = k => `${Math.round(p[k] * 1.1 * Math.max(1, a / p[k + 1]))}vw`;
+    return `(max-width:559.98px) ${part(0)}, (max-width:809.98px) ${part(2)}, (max-width:1199.98px) ${part(4)}, ${Math.round(Math.max(p[6], p[7] * a) * 1.1)}px`;
   };
-  const across = (name, height) => { const n = Math.round(height * shape(name)); return `(min-width:${n}px) 96vw, ${n}px`; };
+  const across = (name, height) => { const n = Math.round(height * shape(name)); return `(min-width:${n}px) 110vw, ${Math.round(n * 1.1)}px`; };
   const picture = (name, o = {}) => {
     const p = PICS[name] || ['', '50% 50%'], set = copies(name), [small, at, broad] = (o.phone || '').split('@');
     const img = `<img src="assets/img/${name}.jpg"${set ? ` srcset="${set}" sizes="${o.place === 'top' ? across(name, 600) : fit(name, o.place)}"` : ''} alt="${esc(o.alt === undefined ? p[0] : o.alt)}" style="object-position:${o.pos || p[1]};${small ? `--p:${at || PICS[small][1]}${broad ? `;--q:${broad === 'wide' ? o.pos : broad}` : ''}` : ''}" loading="${o.eager ? 'eager' : 'lazy'}" decoding="async" onerror="this.onerror=null;this.removeAttribute('srcset')">`;

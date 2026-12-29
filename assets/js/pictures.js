@@ -1,8 +1,8 @@
 /* ==========================================================================
    The photos, by file name (assets/img/NAME.jpg).
    'name': ['what it shows, read out to people who cannot see it', 'the part that stays in view: left% top%']
-   To change a photo, replace the file and keep the name. Smaller copies are in img/s, img/m and img/l,
-   larger ones for sharp phones and 4K screens in img/xl and img/4k.
+   To change a photo, replace the file and keep the name. Smaller copies are in img/540, img/900 and img/1200:
+   the number is their width.
    ========================================================================== */
 window.OB_PICS = {
   'hero-group': ['A group of travellers at the Museum of the Future in Dubai', '50% 36%'],
@@ -22,7 +22,7 @@ window.OB_PICS = {
   'accra-city': ['The Independence Arch in Accra behind a plate of jollof', '50% 40%'],
   'safari-gate': ['Palm trees behind the gate of the Safari Eco Park in Ada', '50% 48%'],
   'hero-gate': ['Palm trees behind the gate of the Safari Eco Park in Ada', '50% 48%'],
-  'ada-gate': ['The Safari Eco Park seen from the river', '50% 42%'],
+  'ada-gate': ['The Safari Eco Park seen from the river', '50% 25%'],
   'ada-river': ['A palm island in the Volta River at Ada', '74% 90%'],
   'ada-beach': ['A river beach at Ada under a blue sky', '50% 78%'],
   'resort': ['The tall wooden entrance of a resort, covered in green plants', '62% 60%'],
@@ -30,7 +30,7 @@ window.OB_PICS = {
   'keta-night': ['Bamboo beach huts in Keta at night', '50% 60%'],
   'cape-door': ['Visitors at the Door of Return at Cape Coast Castle', '50% 40%'],
   'kakum-sign': ['The sign at the end of the Kakum canopy walkway', '50% 78%'],
-  'kakum-forest': ['A rope of the canopy walkway in front of the Kakum forest', '50% 50%'],
+  'kakum-bridge': ['Ropes of the canopy walkway high in the Kakum forest', '50% 50%'],
   'hero-gemi': ['Hikers at the iron cross on Mount Gemi', '50% 44%'],
   'volta-gemi': ['Hikers at the iron cross on Mount Gemi', '50% 40%'],
   'gemi-trail': ['Hikers on a stony path in the Volta Region', '50% 52%'],
@@ -38,17 +38,17 @@ window.OB_PICS = {
   'hills-wide': ['Two hikers looking out over the plains from Shai Hills', '50% 36%'],
   'ghana-hills': ['Two hikers looking out over the plains from Shai Hills', '50% 0%'],
   'shai-hills': ['Two hikers looking out over the plains from Shai Hills', '50% 62%'],
-  'boti-trail': ['Three hikers on a misty forest path near Boti Falls', '50% 38%'],
+  'boti-trail': ['Three hikers on a misty forest path near Boti Falls', '50% 19%'],
   'hero-boti': ['Three hikers on a misty forest path near Boti Falls', '50% 40%']
 };
 
-/* Width and height of each photo. The site uses them to pick the right copy for each screen. */
+/* Width and height of each photo. The site uses them to offer the right copies: 540 of every photo,
+   900 of those wider than 1000 and 1200 of those wider than 1500. */
 window.OB_SIZES = {
-  'abidjan': [1440, 1580, 2160, 2880], 'accra-city': [1920, 877, 2880, 3840], 'ada-beach': [1080, 2322, 1440], 'ada-gate': [1440, 1500, 2160, 2880], 'ada-river': [1440, 850, 2160, 2880],
-  'boti-trail': [1440, 2120, 2160, 2880], 'cape-door': [1440, 1248, 2160], 'capetown-boulders': [1440, 1895, 2160], 'dubai-arch': [1440, 1400, 2160, 2880], 'dubai-dune': [1440, 2412, 2160],
-  'dubai-falcon': [1080, 1920, 1440], 'dubai-frame': [1440, 845, 2160, 2880], 'dubai-group': [1440, 2131, 2160], 'dubai-marina': [1440, 795, 2160, 2880], 'dubai-museum': [1920, 1173, 2880, 3840],
-  'gemi-trail': [1440, 1680, 2160], 'ghana-hills': [1440, 2383, 2160], 'hero-abidjan': [1920, 1440, 2880, 3840], 'hero-boti': [1920, 1351, 2880, 3840], 'hero-dune': [1920, 1440, 2880, 3840],
-  'hero-gate': [1920, 1080, 2880, 3840], 'hero-gemi': [1920, 1440, 2880, 3840], 'hero-group': [1920, 1739, 2880, 3840], 'hero-hills': [1920, 1440, 2880, 3840], 'hero-joburg': [1920, 1359, 2880, 3840],
-  'hills-wide': [1920, 1739, 2880, 3840], 'johannesburg': [1440, 1019, 2160], 'kakum-forest': [1080, 2168, 1440], 'kakum-sign': [1920, 1313, 2880, 3840], 'keta-hut': [1440, 830, 2160],
-  'keta-night': [1920, 1440, 2880, 3840], 'resort': [1440, 1110, 2160, 2880], 'safari-gate': [1440, 1030, 2160, 2880], 'shai-hills': [1440, 1920, 2160], 'volta-gemi': [1440, 1920, 2160]
+  'abidjan': [1080, 1185], 'accra-city': [1440, 658], 'ada-beach': [600, 1290], 'ada-gate': [1080, 1125], 'ada-river': [1440, 850], 'boti-trail': [1080, 1590],
+  'cape-door': [1038, 900], 'capetown-boulders': [1170, 1540], 'dubai-arch': [1440, 1400], 'dubai-dune': [1242, 2080], 'dubai-falcon': [720, 1280], 'dubai-frame': [1440, 845],
+  'dubai-group': [1296, 1918], 'dubai-marina': [960, 530], 'dubai-museum': [1440, 880], 'gemi-trail': [1080, 1260], 'ghana-hills': [1160, 1920], 'hero-abidjan': [1920, 1440],
+  'hero-boti': [1920, 1351], 'hero-dune': [1920, 1440], 'hero-gate': [1920, 1373], 'hero-gemi': [1920, 1440], 'hero-group': [1920, 1739], 'hero-hills': [1920, 1440],
+  'hero-joburg': [1920, 1359], 'hills-wide': [1920, 1739], 'johannesburg': [1170, 828], 'kakum-bridge': [923, 840], 'kakum-sign': [1440, 985], 'keta-hut': [1440, 830],
+  'keta-night': [1920, 1440], 'resort': [1440, 1110], 'safari-gate': [1440, 1030], 'shai-hills': [1440, 1920], 'volta-gemi': [1440, 1920]
 };
