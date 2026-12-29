@@ -172,7 +172,7 @@ html.is-locked,html.is-locked body{overflow:hidden} html.is-locked body{padding-
 .hero--home :is(.t1,.proof){text-shadow:0 0 26px rgba(20,12,6,.45)} .hero--home .btn--w{background:rgba(30,17,8,.3)}
 
 .banner{position:relative;overflow:hidden;background:var(--night);color:#fff}
-.banner .shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.5) 100%)}
+.banner .shade{background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.55) 100%)}
 .banner__in{position:relative;display:grid;grid-template-columns:1fr minmax(734px,auto) 1fr;column-gap:30px;padding:235px 0 156px;text-align:center}
 .banner__in>div{display:grid;gap:35px;justify-items:center}
 .banner__in::before,.banner__in::after{content:"";height:2px;background:#fff;opacity:.8;visibility:hidden}
@@ -248,6 +248,7 @@ html.is-locked,html.is-locked body{overflow:hidden} html.is-locked body{padding-
 .film{position:absolute;z-index:0;inset:0;overflow:hidden}
 .film li{position:absolute;inset:0;opacity:0;visibility:hidden;animation:film-on 14s linear calc(var(--n)*2.8s - .7s) infinite,film-top 14s linear calc(var(--n)*2.8s - .7s) infinite} .film li:first-child{opacity:1;visibility:visible}
 .film img{width:100%;height:100%;object-fit:cover;transform:scale(1.064);will-change:transform;animation:cam-in 14s linear calc(var(--n)*2.8s - .7s) infinite} .film li:nth-child(even) img{animation-name:cam-left} .film li:nth-child(3) img{animation-name:cam-out} .film li:nth-child(5) img{animation-name:cam-right}
+@media (max-width:559.98px),(min-width:810px) and (max-aspect-ratio:1/1){.film picture img{object-position:var(--p)!important}}
 /* "is-still": stopped with the button. "is-off": out of sight, it waits on the first photo and starts from there */
 .film.is-still :is(li,img),.film.is-still~.trail__play circle{animation-play-state:paused} .film.is-off :is(li,img),.film.is-off~.trail__play circle{animation:none!important}
 @keyframes film-on{0%{opacity:0} 5%,25%{opacity:1} 25.01%,100%{opacity:0}}
@@ -349,7 +350,7 @@ html:not(.js) :is(.trail__play,.more,.picks){display:none} .trail__play svg{widt
 .sec--split{padding-top:30px} .split{display:grid;grid-template-columns:minmax(0,588px) minmax(0,640px);justify-content:center;gap:91px;align-items:start} .split .pic{height:380px;margin-top:60px}
 .dots-list{display:grid;margin-top:20px} .dots-list li{position:relative;padding-left:22px} .dots-list li::before{content:"";position:absolute;left:3px;top:14px;width:4px;height:4px;border-radius:50%;background:var(--brown)}
 .reel{position:relative;overflow:hidden;aspect-ratio:1345/735;background:var(--night);touch-action:pan-y;user-select:none;-webkit-user-select:none} .reel ul{display:flex;height:100%;transition:transform var(--tslide) var(--eslide)} .reel li{flex:0 0 100%;height:100%} .reel img{width:100%;height:100%;object-fit:cover;pointer-events:none}
-.reel::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.55));pointer-events:none} .reel::after{content:"";position:absolute;z-index:1;inset:25px;border:1px solid rgba(255,255,255,.3);pointer-events:none}
+.reel::before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.64));pointer-events:none} .reel::after{content:"";position:absolute;z-index:1;inset:25px;border:1px solid rgba(255,255,255,.3);pointer-events:none}
 .reel h2{position:absolute;z-index:2;right:60px;bottom:54px;color:#fff}
 .reel__dots{display:flex;justify-content:center;gap:10px;margin:25px 0 -45px} .reel__dots button{width:20px;height:20px;border-radius:50%;background:var(--dot);opacity:.35;transition:opacity .4s} .reel__dots button[aria-current="true"]{opacity:1}
 .said{max-width:900px;margin-inline:auto;padding-inline:var(--pad);display:flex;flex-direction:column;align-items:center;text-align:center} .said svg{width:40px;height:40px;color:var(--brown);margin-bottom:40px} .said blockquote{font-family:var(--serif);letter-spacing:normal;color:var(--brown);text-wrap:balance} .said .up{margin-top:30px}
