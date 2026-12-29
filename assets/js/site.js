@@ -249,27 +249,57 @@
     if (arrive) new IntersectionObserver(l => run.classList.toggle('is-off', !l[l.length - 1].isIntersecting)).observe(run.parentElement);
   });
 
-  /* 8 The film: photos on the move, see ".film" in style.css. It plays by itself as soon as a good part of it has been
-     scrolled into view and its photos are there. Out of sight it goes back to the start. ------------------------------ */
-  $$('.trail').forEach(box => {
-    const film = $('.film', box), b = $('.trail__play', box);
-    if (!film || !b) return;
-    b.addEventListener('click', () => {
-      const still = film.classList.toggle('is-still');
-      b.classList.toggle('is-paused', still); b.setAttribute('aria-label', still ? 'Play the film' : 'Pause the film');
-    });
-    if (!arrive) return;
-    let ready = false, seen = false;
-    const play = () => film.classList.toggle('is-off', !(ready && seen));
-    play();
-    new IntersectionObserver(l => { const e = l[l.length - 1]; seen = e.isIntersecting && (seen || e.intersectionRatio > .3); play(); }, { threshold: [0, .15, .31, .5] }).observe(film);
-    /* Fetch the photos a few screens early, so none of them arrives empty. After six seconds the film starts with what it has. */
-    new IntersectionObserver((l, early) => {
-      if (!l.some(e => e.isIntersecting)) return;
-      early.disconnect();
+  /* 8 The film: a video that starts by itself as soon as a good part of it has been scrolled into view. Out of sight it goes
+     back to the start. Some phones do not let a video start by itself, for example in battery saver. There, and where the
+     file cannot be played, the photos in ".film" move instead, see style.css, and the button offers the video. ---------- */
+  $$('.trail__film').forEach(box => {
+    const film = $('.film', box), v = $('video', box), b = $('.trail__play', box);
+    if (!film || !v || !b) return;
+    const ring = $('circle', b);
+    let seen = false, stopped = false, photos = false, frame = 0;
+    /* The button says what a press will do, and the ring around it shows how far the film is */
+    const turn = () => {
+      ring.style.strokeDashoffset = photos || !v.duration ? '' : 132 * (1 - v.currentTime / v.duration);
+      if (!v.paused) frame = requestAnimationFrame(turn);
+    };
+    const paint = () => {
+      const off = photos ? !v.error || film.classList.contains('is-still') : v.paused;
+      b.classList.toggle('is-paused', off); b.setAttribute('aria-label', off ? 'Play the film' : 'Pause the film');
+      cancelAnimationFrame(frame); turn();
+    };
+    /* The photos take over once they are there. After six seconds they start with what has arrived. */
+    const swap = () => {
+      if (photos) return;
+      photos = true;
       const all = $$('img', film).map(im => { im.loading = 'eager'; return im.decode ? im.decode().catch(() => {}) : 0; });
-      Promise.race([Promise.all(all), new Promise(go => setTimeout(go, 6000))]).then(() => { ready = true; play(); });
-    }, { rootMargin: '0px 0px 250% 0px' }).observe(film);
+      Promise.race([Promise.all(all), new Promise(go => setTimeout(go, 6000))]).then(() => { if (photos) { box.classList.add('is-photos'); paint(); } });
+    };
+    /* An upright screen gets the upright film */
+    const load = () => {
+      if (v.src) return;
+      const name = (roomy.matches ? innerWidth / innerHeight : box.offsetWidth / box.offsetHeight) < 1.2 ? v.dataset.tall : v.dataset.wide;
+      v.poster = `${name}.jpg`; v.preload = 'auto'; v.src = `${name}.mp4`;
+    };
+    const start = () => { load(); const p = v.play(); if (p) p.catch(e => { if (e.name !== 'AbortError') swap(); }); };
+    const go = () => {
+      film.classList.toggle('is-off', !seen);
+      if (!seen) { v.pause(); if (v.currentTime) v.currentTime = 0; } else if (!stopped && !photos && !d.hidden) start();
+    };
+    ['play', 'pause', 'seeked'].forEach(e => v.addEventListener(e, paint));
+    v.addEventListener('playing', () => { photos = false; box.classList.remove('is-photos'); paint(); });
+    v.addEventListener('error', swap);
+    b.addEventListener('click', () => {
+      if (photos && v.error) film.classList.toggle('is-still');
+      else { stopped = !v.paused; if (stopped) v.pause(); else start(); }
+      paint();
+    });
+    paint();
+    if (!arrive) { load(); swap(); return; }
+    new IntersectionObserver(l => { const e = l[l.length - 1]; seen = e.isIntersecting && (seen || e.intersectionRatio > .3); go(); }, { threshold: [0, .15, .31, .5] }).observe(box);
+    /* Fetch it a few screens early, so it is already moving when you get there */
+    new IntersectionObserver((l, early) => { if (l.some(e => e.isIntersecting)) { early.disconnect(); load(); } }, { rootMargin: '0px 0px 250% 0px' }).observe(box);
+    /* Back from another tab or app, where a phone may have stopped it */
+    d.addEventListener('visibilitychange', go);
   });
 
   /* 9 Notes: middle card in focus, neighbours peeking in ------------------- */
