@@ -1206,3 +1206,10 @@ html:not(.js) .list__sift, html:not(.js) [data-ask], html:not(.js) [data-quick] 
 }
 .list--end { padding-bottom: var(--sec); }
 .list--flush { padding-top: 0; padding-bottom: var(--sec); }
+
+/* Reduce Motion: what moves by itself in this stylesheet stands still (motion.js does the rest) */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .places__rail { overflow-x: auto; }
+  *, *::before, *::after, ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; transition: none !important; }
+}

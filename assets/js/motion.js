@@ -4,7 +4,8 @@
   'use strict';
 
   var doc = document, root = doc.documentElement, win = window;
-  /* The motion belongs to this site, so it plays for everybody, whatever a phone's Reduce Motion setting says. */
+  /* With Reduce Motion on, things only fade in: nothing slides, drifts, grows or starts by itself. */
+  var calm = !!win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var phone = win.innerWidth < 810, late = !root.classList.contains('js'), done = false;
   var quick = spring(72.25, 17), soft = spring(25, 10); /* phones: things arrive in little more than half a second, photos take longer to ease back */
   var deep = Math.round(win.innerHeight * .16); /* phones: an entrance starts this far above the bottom edge, where it can be seen */
@@ -79,7 +80,7 @@
   var head = $('[data-head]');
   if (head) {
     jobs.push(function () { head.classList.toggle('is-solid', win.scrollY > 80); return false; });
-    if (head.animate && !phone) { /* on phones the stylesheet does this, from the very first picture on */
+    if (head.animate && !phone && !calm) { /* on phones the stylesheet does this, from the very first picture on */
       var hs = spring(200, 50);
       head.animate(frames(hs, function (v) {
         return { opacity: v, transform: 'translate3d(0,' + -50 * (1 - v) + 'px,0)' };
@@ -123,7 +124,7 @@
   /* ------------------------------------------------------ hero slideshow */
   $$('[data-slides]').forEach(function (track) {
     var n = track.children.length, i = 0, sp = phone ? spring(49, 14, 5000) : spring(200, 40, 5000);
-    if (n < 2 || !track.animate) { return; }
+    if (n < 2 || calm || !track.animate) { return; }
     function ready(k) { /* never turn to a photo that is still loading, and rest while nobody can see it */
       var im = $('img', track.children[k]);
       return !doc.hidden && im.complete && im.naturalWidth > 0 && track.getBoundingClientRect().bottom > 0;
@@ -165,6 +166,7 @@
   var waiting = $$('[data-in]');
   var CLOSER = '.card__pic img, .do__pic img, .three__pic img, .when__pic img, .wall a > img, .reel__grid a > img';
   function settle(img, wait) { /* the photo starts closer and eases back */
+    if (calm) { return; }
     img.animate(frames(soft, function (t) { return { transform: 'scale(' + (1.3 - .3 * t).toFixed(4) + ')' }; }, true),
       { duration: soft.end * 1000, delay: wait * 1000, fill: 'backwards' });
   }
@@ -178,6 +180,7 @@
       far = (far < 0 ? -1 : 1) * (axis === 'x' ? Math.min(180, win.innerWidth * .45) : 90);
       wait = el.closest('.hero, .banner') ? wait * .65 : Math.min(wait * .3, .12);
     }
+    if (calm) { far = 0; }
     el.animate(frames(sp, function (t) { /* on a phone it is fully visible half way, so the rest of the way is seen as movement */
       var d = far * (1 - t), k = { opacity: clamp(phone ? t * 2 : t, 0, 1) };
       if (far) { k.transform = axis === 'x' ? 'translate3d(' + d + 'px,0,0)' : 'translate3d(0,' + d + 'px,0)'; }
@@ -233,6 +236,7 @@
      data-px="frame .17"      photo drifts inside its frame
      data-px="mid 70 0 .17"   block drifts while its section crosses the middle of the screen */
   $$('[data-px]').forEach(function (el) {
+    if (calm) { return; }
     var v = el.getAttribute('data-px').split(' '), frame = v[0] === 'frame';
     var sec = el.closest('[data-px-box]') || el.parentElement, lag = parseFloat(v[frame ? 1 : 3]) || 0, cur = null;
     jobs.push(function (dt) {
@@ -253,7 +257,7 @@
     });
   });
   /* on phones the big photos drift inside their frames all the way up the screen instead */
-  if (phone && win.IntersectionObserver) {
+  if (phone && !calm && win.IntersectionObserver) {
     var afloat = [], drifts = $$('.rooms__frame img, .band__img, .trip__in img, .step__pic img, .duo__a img, .duo__b img, .row__pic img, .foot__pic img').map(function (img) {
       var box = img.parentElement;
       return { img: img, box: box, tall: img.offsetHeight > box.clientHeight * 1.2, cur: null };
@@ -309,10 +313,10 @@
           video.src = source();
           video.addEventListener('error', function () {
             var hd = video.getAttribute('data-hd');
-            if (video.src.indexOf(hd) < 0) { video.src = hd; play(); } else { video.poster = still; }
+            if (video.src.indexOf(hd) < 0) { video.src = hd; if (!calm) { play(); } } else { video.poster = still; }
           });
         }
-        if (on) { play(); } else { video.pause(); }
+        if (!on) { video.pause(); } else if (calm) { ask(); } else { play(); }
       }, { rootMargin: '500px 0px' }).observe(reel);
     }
 
@@ -327,6 +331,7 @@
       var r = reel.getBoundingClientRect(), vh = win.innerHeight;
       if (r.top > vh * 1.5 || r.bottom < -vh * .5) { cur = null; if (r.top > 0) { draw(0); } return false; }
       var early = vh * .12, to = clamp((early - r.top) / ((r.height - vh) * .74 + early), 0, 1);
+      if (calm) { draw(to < .5 ? 0 : 1); return false; } /* small or full, without the growing */
       cur = cur === null ? to : cur + (to - cur) * (1 - Math.exp(-dt / .09));
       if (Math.abs(to - cur) < .0006) { cur = to; }
       draw(cur < .5 ? 2 * cur * cur : 1 - Math.pow(-2 * cur + 2, 2) / 2);
@@ -337,7 +342,7 @@
   /* ------------------------------------------------------------ counters */
   $$('[data-odo]').forEach(function (box) {
     var text = box.getAttribute('data-odo'), sup = $('sup', box), cols = [], one = $('.odo__n', box);
-    if (!win.IntersectionObserver || !box.animate) { return; }
+    if (calm || !win.IntersectionObserver || !box.animate) { return; }
     one.textContent = '';
     one.style.display = 'contents';
     text.split('').forEach(function (ch) {
@@ -389,7 +394,7 @@
         if (mid) { c.removeAttribute('aria-hidden'); } else { c.setAttribute('aria-hidden', 'true'); }
       });
     }
-    function go(t) { goal = t; wake(); }
+    function go(t) { goal = t; if (calm) { pos = t; vel = 0; draw(); } wake(); }
     measure(); draw();
     win.addEventListener('resize', function () { measure(); draw(); });
 
@@ -445,6 +450,7 @@
     }
     function pause() { /* on a phone the wait starts over after every touch, so the strip never moves on right after a swipe */
       win.clearInterval(timer);
+      if (calm) { return; }
       timer = win.setInterval(function () { if (seen && !rest && !held && !doc.hidden) { go(Math.round(goal) + 1); } }, phone ? 3500 : 4000);
     }
     pause();
@@ -452,6 +458,7 @@
 
   /* ------------------------------------------------- ring follows scroll */
   $$('[data-ring]').forEach(function (el) {
+    if (calm) { return; }
     var sec = el.parentElement, cur = null;
     jobs.push(function (dt) {
       var r = sec.getBoundingClientRect(), vh = win.innerHeight;
@@ -549,7 +556,7 @@
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var fields = [], shown = null, pop = spring(300, 30), stood = null, moved = 0;
 
-  function glideTo(y) { win.scrollTo({ top: y, behavior: 'smooth' }); }
+  function glideTo(y) { win.scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' }); }
 
   function make(tag, cls, text) {
     var e = doc.createElement(tag);
@@ -618,7 +625,7 @@
         moved = win.scrollY + lift; glideTo(moved);
       }
       if (panel.animate) {
-        var far = box.classList.contains('is-up') ? 12 : -12;
+        var far = calm ? 0 : box.classList.contains('is-up') ? 12 : -12;
         panel.animate(frames(pop, function (v) {
           return { opacity: clamp(v * 1.6, 0, 1), transform: 'translate3d(0,' + far * (1 - v) + 'px,0)' };
         }), { duration: pop.end * 1000 });
