@@ -2,7 +2,8 @@
    The photos, by file name (assets/img/NAME.webp; NAME.jpg is the same in an older format).
    'name': ['what it shows, read out to people who cannot see it', 'the part that stays in view: left% top%']
    To change a photo, replace the file and keep the name. Smaller copies are in img/540, 720, 900, 1200 and 1920: the number is their width.
-   Phones have two copies of their own: a light one that is clear already (img/phone, 1200 wide, upright photos 1080) and the sharpest one (img/sharp).
+   Phones have copies of their own, NAME.avif: a light one that is clear already (img/phone, 1200 wide, upright photos 1080), the sharpest one (img/sharp)
+   and one for small places (img/540). Until a photo is there, its place shows a tiny soft version of it, which stands at the end of style.css.
    ========================================================================== */
 window.OB_PICS = {
   'dubai-skyline': ['The towers of Dubai Marina seen from the sea in the evening sun', '50% 50%'],
@@ -64,9 +65,9 @@ window.OB_PIC = function (name, o) {
   var lean = function (v) { return v > 130 ? 61 : Math.min(41, Math.round(v * .63)); };
   var full = wide(k[0], k[1]), desk = 'vw, ' + wide(k[2], k[3]) + 'vw"';
   var sizes = 'sizes="(max-width:809px) ' + lean(full) + desk + ' data-sharp="(max-width:809px) ' + full + desk, pos = o.pos || p[1];
-  var avif = function (file, upTo) { return '<source type="image/avif" media="(max-width:' + upTo + 'px)" srcset="assets/img/phone/' + file + '.avif" width="' + w + '" height="' + s[1] + '">'; };
+  var avif = function (file, upTo, dir) { return '<source type="image/avif" media="(max-width:' + upTo + 'px)" srcset="assets/img/' + (dir || 'phone') + '/' + file + '.avif" width="' + w + '" height="' + s[1] + '">'; };
   if (o.source) { return (window.OB_TALL.indexOf(name) < 0 ? '' : avif(name + '-tall', 480)) + avif(name, 809) + '<source media="(max-width:809px)" srcset="' + copies + '" sizes="' + lean(full) + 'vw" data-sharp="' + full + 'vw" width="' + w + '" height="' + s[1] + '">'; }
   var shot = '<img src="assets/img/' + name + '.webp" srcset="' + copies + '" ' + sizes + ' width="' + w + '" height="' + s[1] + '" alt="' + esc(o.alt === undefined ? p[0] : o.alt) + '"' +
-    (o.cls ? ' class="' + o.cls + '"' : '') + ' style="' + (o.css || 'object-position:' + pos) + '"' + (o.eager ? '' : ' loading="lazy"') + ' decoding="async"' + (o.more || '') + '>';
-  return o.eager || full <= 62 ? shot : '<picture class="pic">' + avif(name, 809) + shot + '</picture>'; /* in small places the WebP copy has a dot for every dot of the screen */
+    (o.cls ? ' class="' + o.cls + '"' : '') + ' style="' + (o.css || '--at:' + pos) + '"' + (o.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async"' + (o.more || '') + '>';
+  return o.eager ? shot : '<picture class="pic">' + avif(name, 809, full <= 62 ? '540' : 'phone') + shot + '</picture>'; /* in small places the small copy has a dot for every dot of the screen */
 };

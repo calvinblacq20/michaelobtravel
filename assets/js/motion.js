@@ -164,7 +164,7 @@
     ].forEach(function (row) { $$(row[0]).forEach(function (el) { el.setAttribute('data-in', row[1]); }); });
   }
   var waiting = $$('[data-in]');
-  var CLOSER = '.card__pic img, .do__pic img, .three__pic img, .when__pic img, .wall a > img, .reel__grid a > img';
+  var CLOSER = '.card__pic img, .do__pic img, .three__pic img, .when__pic img, .wall a img, .reel__grid a img';
   function settle(img, wait) { /* the photo starts closer and eases back */
     img.animate(frames(soft, function (t) { return { transform: 'scale(' + (1.3 - .3 * t).toFixed(4) + ')' }; }, true),
       { duration: soft.end * 1000, delay: wait * 1000, fill: 'backwards' });
@@ -186,9 +186,9 @@
     }, phone), { duration: sp.end * 1000, delay: wait * 1000, fill: 'backwards' });
     if (phone) { $$(CLOSER, el).forEach(function (img) { settle(img, wait); }); }
   }
-  if (phone) { /* the photo at the top of a page does the same as soon as it is there */
-    $$('.banner > .fill, .hero__slides picture:first-child img').forEach(function (img) {
-      function start() { if (img.animate) { settle(img, 0); } }
+  if (phone) { /* the photo at the top of a page does the same as soon as it is there; its soft preview waits close up until then (style.css) */
+    $$('.banner > picture img, .hero__slides picture:first-child img').forEach(function (img) {
+      function start() { img.classList.add('is-there'); if (img.animate) { settle(img, 0); } }
       if (img.complete) { start(); } else { img.addEventListener('load', start, { once: true }); }
     });
   }
@@ -283,10 +283,10 @@
   }
 
   /* ------------------------------------------------- the film that grows */
-  var film1st = null, filmPic = null; /* on iPhones and iPads the film starts to load right after the first photo, so that it is there in time */
+  var filmTurn = null, filmPic = null; /* on iPhones and iPads the film takes its turn among the photos, so that it is there in time and holds none of them up */
   $$('[data-reel]').forEach(function (reel) {
     var stage = $('.reel__stage', reel), cell = $('.reel__cell', reel), film = $('.reel__film', reel);
-    var video = $('video', film), still = video.poster, cur = null, loaded = false, moving = false;
+    var video = $('video', film), still = video.getAttribute('data-poster-phone'), cur = null, loaded = false, moving = false;
     var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
 
     function source() {
@@ -300,7 +300,6 @@
       img.alt = video.getAttribute('aria-label');
       img.onerror = function () { img.onerror = null; img.src = still; };
       img.style.background = 'url("' + video.poster + '") center / cover';
-      img.fetchPriority = 'high';
       img.src = video.getAttribute('data-moving');
       video.pause();
       film.replaceChild(img, video);
@@ -310,10 +309,11 @@
       if (q && q.catch) { q.catch(function (e) { if (e && e.name === 'NotAllowedError') { picture(); } }); }
     }
     if (apple) {
-      film1st = function () {
+      filmTurn = { box: film, start: function () {
         video.poster = video.getAttribute(win.innerWidth < 810 ? 'data-poster-phone' : 'data-poster');
         picture();
-      };
+        return filmPic;
+      } };
     } else if (win.IntersectionObserver) {
       new IntersectionObserver(function (l) {
         var on = l[l.length - 1].isIntersecting;
@@ -851,21 +851,26 @@
   /* ------------------------------------------------- full-screen gallery */
   var wall = $('[data-wall]'), box = $('#box');
   if (wall && box) {
-    var shots = $$('a', wall), img = $('.box__pic img', box), cap = $('.box__cap', box), at = 0, back = null, px0 = null;
+    var shots = $$('a', wall), img = $('.box__pic img', box), cap = $('.box__cap', box), at = 0, back = null, px0 = null, coming = null;
     var open = function (k) {
       at = (k + shots.length) % shots.length;
       var a = shots[at], t = $('img', a);
       img.src = t.currentSrc || t.src; /* the small one shows at once, the 4K file replaces it */
       img.width = a.getAttribute('data-w'); img.height = a.getAttribute('data-h');
       img.alt = t.alt;
-      var mine = at, show = function (file, next) {
-        var big = new Image();
-        big.onload = function () { if (mine === at && box.classList.contains('is-open')) { img.src = big.src; if (next) { next(); } } };
-        big.onerror = next || null;
+      if (coming) { coming.onload = coming.onerror = null; coming.src = ''; } /* the one somebody has already passed need not go on loading */
+      var name = t.src.split('/').pop().split('.')[0], show = function (file, next, other) {
+        var big = coming = new Image();
+        big.onload = function () { coming = null; if (box.classList.contains('is-open')) { img.src = big.src; if (next) { next(); } } };
+        big.onerror = function () { coming = null; if (other) { other(); } };
         big.src = file;
       };
       var full = function () { show(t.getAttribute('src') || a.href); }; /* this one is always the 4K file */
-      if (phone) { show('assets/img/phone/' + t.src.split('/').pop().split('.')[0] + '.avif', full); } else { full(); } /* phones: a clear copy until then */
+      var best = function () { /* a phone held upright has fewer dots than img/sharp, which is there many times sooner than the 4K file */
+        var dots = Math.min(win.innerWidth, win.innerHeight * img.width / img.height) * (win.devicePixelRatio || 1);
+        if (dots > 1600) { full(); } else { show('assets/img/sharp/' + name + '.avif', null, full); }
+      };
+      if (phone) { show('assets/img/phone/' + name + '.avif', best, full); } else { full(); } /* phones: a clear copy until then */
       cap.textContent = $('span', a).textContent;
       var c = doc.createElement('span'); c.textContent = (at + 1) + ' / ' + shots.length; cap.appendChild(c);
       if (!box.classList.contains('is-open')) {
@@ -877,6 +882,7 @@
     };
     var shut = function () {
       box.classList.remove('is-open'); box.setAttribute('aria-hidden', 'true');
+      if (coming) { coming.onload = coming.onerror = null; coming.src = ''; coming = null; }
       $$('main, footer, header').forEach(function (e) { e.inert = false; });
       if (back) { back.focus({ preventScroll: true }); }
     };
@@ -904,14 +910,14 @@
   /* How wide a photo is on phones, in % of the screen: the first number of data-sharp */
   function across(img) { return parseInt(img.getAttribute('data-sharp').split(') ')[1], 10); }
 
-  /* Right after the first photo, every other photo starts to load, a few at a time and the nearest one first,
+  /* Right after the first photo, every other photo of this screen size starts to load, a few at a time and the nearest one first,
      so that it is there before somebody scrolls to it. */
   var photosLeft = 1, first = $('.hero__slides img, .banner img'), begun = false, begin = function () {
     if (begun) { return; }
     begun = true;
-    if (film1st) { film1st(); }
-    var rest = $$('img[loading="lazy"]'), busy = 0;
-    function far(img) { var r = img.getBoundingClientRect(); return r.top > win.innerHeight ? r.top - win.innerHeight : r.bottom < 0 ? -3 * r.bottom : 0; }
+    var rest = $$('img[loading="lazy"]').filter(function (img) { return img.getClientRects().length; }), busy = 0;
+    if (filmTurn) { rest.push(filmTurn.box); }
+    function far(x) { var r = x.getBoundingClientRect(); return r.top > win.innerHeight ? r.top - win.innerHeight : r.bottom < 0 ? -3 * r.bottom : 0; }
     function more() {
       rest = rest.filter(function (img) { return !img.complete; });
       photosLeft = rest.length + busy;
@@ -920,19 +926,46 @@
           x.srcset = x.getAttribute('data-srcset');
           if (x.hasAttribute('data-src')) { x.src = x.getAttribute('data-src'); }
         });
+        ahead();
         return;
       }
       while (busy < 3 && rest.length) { load(rest.reduce(function (a, b) { return far(b) < far(a) ? b : a; })); }
     }
-    function load(img) {
+    function load(x) {
+      var img = filmTurn && x === filmTurn.box ? filmTurn.start() : x;
       function done() { img.removeEventListener('load', done); img.removeEventListener('error', done); busy -= 1; more(); }
-      rest.splice(rest.indexOf(img), 1);
+      rest.splice(rest.indexOf(x), 1);
       busy += 1;
       img.addEventListener('load', done); img.addEventListener('error', done);
-      img.loading = 'eager';
+      if (img === x) { img.fetchPriority = far(x) ? 'auto' : 'high'; img.loading = 'eager'; }
     }
     more();
   };
+
+  /* Phones: when this page has everything, the other pages and their opening photos follow quietly, one after the other.
+     Whoever opens one of them sees its photo at once. Not for people who have asked their browser to save data, and not on old phones that cannot read AVIF. */
+  function ahead() {
+    if (!phone || !win.fetch || !first || !/\.avif$/.test(first.currentSrc) || (navigator.connection && navigator.connection.saveData)) { return; }
+    var here = location.pathname.split('/').pop() || 'index.html', photos = [];
+    var pages = $$('.menu__nav a').map(function (a) { return a.getAttribute('href'); }).filter(function (h) { return /^[\w-]+\.html$/.test(h) && h !== here; });
+    if ($('a[href^="place.html"]')) {
+      photos = win.OB.places.map(function (p) { return 'assets/img/phone/' + (p.bannerPhone || p.banner).split('@')[0] + (win.innerWidth <= 480 ? '-tall' : '') + '.avif'; });
+    }
+    (function next() {
+      if (photos.length) {
+        var img = new Image();
+        img.onload = img.onerror = next;
+        img.fetchPriority = 'low';
+        img.src = photos.shift();
+      } else if (pages.length) {
+        win.fetch(pages.shift()).then(function (r) { return r.text(); }).then(function (t) {
+          var one = /assets\/img\/phone\/[\w-]+\.avif/.exec(t);
+          if (one) { photos.push(one[0]); }
+          next();
+        }).catch(function () {});
+      }
+    }());
+  }
   if (!first || first.complete) { begin(); } else { first.addEventListener('load', begin); first.addEventListener('error', begin); }
   win.addEventListener('load', begin);
 

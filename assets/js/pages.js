@@ -83,7 +83,7 @@
   $('meta[name="description"]').content = `${p.line} Flight tickets with MichaelOB Travel & Tours.`;
   main.innerHTML = `
     <section class="hero hero--tall on-dark" aria-label="${esc(p.name)}">
-      <div class="hero__slides"><picture>${pic(small, { spot: 'hero', source: true })}${pic(p.banner, { spot: 'hero', eager: true, alt: '', css: `--at:${p.bannerPos};--at-phone:${at || '50% 50%'}` })}</picture></div>
+      <div class="hero__slides"><picture>${pic(small, { spot: 'hero', source: true })}${pic(p.banner, { spot: 'hero', eager: true, alt: '', css: `--at:${p.bannerPos};--at-phone:${at || '50% 50%'};--pre-phone:var(--p-${small})` })}</picture></div>
       <div class="hero__shade"></div>
       <div class="hero__view"><div class="banner__row" style="width:100%"><div class="banner__text">
         <h1 class="h1" data-in="y40 180 40 .2">${esc(p.name)}</h1><p data-in="y40 180 40 .4">${esc(p.intro)}</p></div></div>
@@ -112,4 +112,5 @@
     <section class="reach" aria-label="Good to know"><div class="reach__in">${p.boxes.map(b => `<div><h2 class="h6">${esc(b.h)}</h2><p>${esc(b.p)}</p></div>`).join('')}</div></section>
     <section class="list list--end"><h2 class="h3" style="text-align:center" data-in="y40 180 40 .2">More Places</h2>
       <div class="cards">${near.map((x, k) => card(x, k, false, 'h3')).join('')}</div></section>`;
+  main.classList.add('is-made');
 })();

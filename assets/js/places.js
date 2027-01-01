@@ -50,7 +50,7 @@ window.OB = {
 
   /* Places. city: what goes into the enquiry form.
      cover, shots, wide, slides and banner are photo names from pictures.js.
-     bannerPhone is the photo for phones, with the part that stays in view after the @.
+     bannerPhone is the photo for phones, with the part that stays in view after the @. Its name also stands at the top of place.html.
      A second part after another @ is for phones held sideways, "wide" gives them the photo of the computers. */
   places: [
     {
