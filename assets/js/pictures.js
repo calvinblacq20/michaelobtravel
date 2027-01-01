@@ -67,8 +67,8 @@ window.OB_PIC = function (name, o) {
   var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
   var copies = [540, 720, 900, 1200].filter(function (n) { return n * 1.1 <= w; }).concat(w).map(function (n) { return 'assets/img/' + (n < w ? n + '/' : '') + name + '.webp ' + n + 'w'; }).join(', ');
   var wide = function (vw, shape) { return Math.round(vw * Math.max(1, r / (shape || r))); }; /* a wide photo in a tall place runs over both sides */
-  /* Phones have three dots to a pixel and would fetch the largest copy every time. Two dots look the same, so they are told a smaller size. */
-  var lean = function (v) { return v > 150 ? Math.min(100, Math.round(v * .45)) : Math.min(68, Math.round(v * .62)); };
+  /* Phones have three dots to a pixel and would fetch the largest copy every time. Half of that looks nearly the same and arrives much sooner, so they are told a smaller size. */
+  var lean = function (v) { return v > 150 ? Math.min(76, Math.round(v * .34)) : Math.min(52, Math.round(v * .47)); };
   var sizes = '(max-width:809px) ' + lean(wide(k[0], k[1])) + 'vw, ' + wide(k[2], k[3]) + 'vw', pos = o.pos || p[1];
   if (o.source) { return '<source media="(max-width:809px)" srcset="' + copies + '" sizes="' + lean(wide(k[0], k[1])) + 'vw" width="' + w + '" height="' + s[1] + '">'; }
   return '<img src="assets/img/' + name + '.webp" srcset="' + copies + '" sizes="' + sizes + '" width="' + w + '" height="' + s[1] + '" alt="' + esc(o.alt === undefined ? p[0] : o.alt) + '"' +

@@ -284,7 +284,7 @@
   /* ------------------------------------------------- the film that grows */
   $$('[data-reel]').forEach(function (reel) {
     var stage = $('.reel__stage', reel), cell = $('.reel__cell', reel), film = $('.reel__film', reel);
-    var video = $('video', film), still = video.poster, cur = null, loaded = false, tap = null;
+    var video = $('video', film), still = video.poster, cur = null, loaded = false, near = false, tap = null;
 
     function source() {
       if (win.innerWidth < 810) { return video.getAttribute('data-phone'); }
@@ -296,24 +296,30 @@
       tap = make('button', 'clip__play');
       tap.type = 'button'; tap.setAttribute('aria-label', 'Play the film');
       add(film, add(tap, icon('play')));
+      doc.addEventListener('touchend', function again(e) { /* or the next tap anywhere, which phones accept too */
+        if (film.contains(e.target) || !near) { return; }
+        var q = video.play(); if (q) { q.then(function () { doc.removeEventListener('touchend', again); }, function () { /* this touch was a scroll, the next one may do */ }); }
+      });
       film.addEventListener('click', function () { if (video.paused) { play(); } else { video.pause(); } });
       video.addEventListener('playing', function () { tap.classList.add('is-on'); tap.setAttribute('aria-label', 'Pause the film'); });
       video.addEventListener('pause', function () { tap.classList.remove('is-on'); tap.setAttribute('aria-label', 'Play the film'); });
     }
     if (win.IntersectionObserver) {
       new IntersectionObserver(function (l) {
-        var on = l[l.length - 1].isIntersecting;
+        var on = near = l[l.length - 1].isIntersecting;
         if (on && !loaded) {
           loaded = true;
           video.poster = win.innerWidth < 810 ? video.getAttribute('data-poster-phone') : video.getAttribute('data-poster');
+          video.muted = video.playsInline = video.autoplay = true; /* iPhones only start a silent film that stays in the page */
           video.src = source();
+          video.addEventListener('canplay', function () { if (near && video.paused && !tap) { play(); } }); /* asks again once there is something to show */
           video.addEventListener('error', function () {
             var hd = video.getAttribute('data-hd');
             if (video.src.indexOf(hd) < 0) { video.src = hd; play(); } else { video.poster = still; }
           });
         }
         if (on) { play(); } else { video.pause(); }
-      }, { rootMargin: '500px 0px' }).observe(reel);
+      }, { rootMargin: (phone ? 1600 : 500) + 'px 0px' }).observe(reel);
     }
 
     function draw(e) {
@@ -872,12 +878,16 @@
 
   /* Photos load when they come near. Safari waits until they are almost on screen, so here they start well before that. */
   if (win.IntersectionObserver) {
-    win.addEventListener('load', function () {
+    var first = $('.hero__slides img, .banner img'), begun = false, begin = function () { /* right after the first photo, without waiting for the rest of the page */
+      if (begun) { return; }
+      begun = true;
       var ahead = new IntersectionObserver(function (list) {
         list.forEach(function (x) { if (x.isIntersecting) { ahead.unobserve(x.target); x.target.loading = 'eager'; } });
       }, { rootMargin: '1200px 0px' });
       $$('img[loading="lazy"]').forEach(function (img) { ahead.observe(img); });
-    });
+    };
+    if (!first || first.complete) { begin(); } else { first.addEventListener('load', begin); first.addEventListener('error', begin); }
+    win.addEventListener('load', begin);
   }
 
   /* what the other files need */

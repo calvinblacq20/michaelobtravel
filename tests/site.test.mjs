@@ -49,3 +49,9 @@ test('every copy of every photo exists', () => {
   for (const name of Object.keys(ctx.window.OB_SIZES))
     for (const [file] of ctx.window.OB_PIC(name, { spot: 'hero' }).matchAll(/assets\/img\/[\w/-]+\.webp/g)) assert.ok(existsSync(new URL(file, root)), file);
 });
+
+test('every photo has a preview for slow connections', () => {
+  const ctx = { window: {} }, css = read('assets/css/style.css');
+  runInNewContext(read('assets/js/pictures.js'), ctx);
+  for (const name of Object.keys(ctx.window.OB_PICS)) assert.ok(css.includes(`img[src$="/${name}.webp"] { background-image: url(data:`), name);
+});
