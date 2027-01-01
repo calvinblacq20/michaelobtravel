@@ -20,7 +20,17 @@ window.OB_PICS = {
   'capetown-boulders': ['A visitor and the shadow of a penguin at Boulders, near Cape Town', '50% 45%'],
   'abidjan': ['A highway beside the lagoon in Abidjan', '50% 34%'],
   'hero-abidjan': ['A highway beside the lagoon in Abidjan', '50% 40%'],
-  'resort': ['The tall wooden entrance of a resort, covered in green plants', '62% 60%']
+  'resort': ['The tall wooden entrance of a resort, covered in green plants', '62% 60%'],
+  'london': ['Big Ben and the Houses of Parliament beside the Thames in London', '76% 50%'],
+  'paris': ['The Eiffel Tower above the Seine in Paris at sunset', '66% 50%'],
+  'istanbul': ['The Ortaköy Mosque beside the Bosphorus Bridge in Istanbul', '58% 60%'],
+  'berlin': ['The Brandenburg Gate in Berlin', '48% 50%'],
+  'kenya': ['A lion walks past a safari car in Kenya at sunset', '62% 60%'],
+  'ethiopia': ['Camels cross the salt flats of the Danakil in Ethiopia', '68% 62%'],
+  'china': ['The Great Wall of China on green mountain ridges', '45% 50%'],
+  'victoria-falls': ['Water pours over the edge of Victoria Falls in Zimbabwe', '60% 50%'],
+  'cape-town': ['Table Mountain in Cape Town seen across the water at sunset', '50% 50%'],
+  'hotel-room': ['A hotel room with a wide bed and two lamps', '62% 60%']
 };
 
 /* Width and height of each photo. The site uses them to offer the right copies: 540, 720, 900, 1200 and 1920 wide,
@@ -28,7 +38,9 @@ window.OB_PICS = {
 window.OB_SIZES = {
   'abidjan': [1080, 1185], 'capetown-boulders': [1170, 1540], 'dubai-arch': [1440, 1400], 'dubai-downtown': [3840, 2880], 'dubai-dune': [1242, 2080], 'dubai-falcon': [720, 1280],
   'dubai-frame': [1440, 845], 'dubai-group': [1296, 1918], 'dubai-marina': [960, 530], 'dubai-museum': [1440, 880], 'hero-abidjan': [1920, 1440], 'hero-dune': [1920, 1440],
-  'hero-group': [1920, 1739], 'hero-joburg': [1920, 1359], 'johannesburg': [1170, 828], 'resort': [1440, 1110]
+  'hero-group': [1920, 1739], 'hero-joburg': [1920, 1359], 'johannesburg': [1170, 828], 'resort': [1440, 1110],
+  'london': [1920, 1280], 'paris': [1920, 1277], 'istanbul': [1920, 1277], 'berlin': [1920, 1281], 'kenya': [1920, 1280],
+  'ethiopia': [1920, 1280], 'china': [1920, 1280], 'victoria-falls': [1920, 1280], 'cape-town': [1920, 1080], 'hotel-room': [1920, 1280]
 };
 
 /* Where a photo stands: its width in % of the screen and its shape (width : height), first on phones, then on computers */
