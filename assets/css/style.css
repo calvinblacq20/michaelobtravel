@@ -6,6 +6,9 @@
 
 @font-face { font-family: "Jomolhari"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/jomolhari-400.woff2") format("woff2"); }
 @font-face { font-family: "Anek Bangla"; font-weight: 100 800; font-style: normal; font-display: swap; src: url("../fonts/anek-bangla-var.woff2") format("woff2"); }
+/* While those two are on their way, the letters of the phone or computer stand in for them, made equally wide, so that no line moves when they arrive */
+@font-face { font-family: "Serif first"; src: local("Times New Roman"), local("TimesNewRomanPSMT"); size-adjust: 112.5%; }
+@font-face { font-family: "Sans first"; src: local("Helvetica Neue"), local("HelveticaNeue"), local("Arial"), local("ArialMT"); size-adjust: 92%; }
 
 :root {
   --brown: #6d3207;
@@ -17,8 +20,8 @@
   --bar: #e0d1c3;
   --foot: #43301f;
 
-  --serif: "Jomolhari", "Times New Roman", Georgia, serif;
-  --sans: "Anek Bangla", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Jomolhari", "Serif first", "Times New Roman", Georgia, serif;
+  --sans: "Anek Bangla", "Sans first", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 
   --pad: 40px;
   --sec: 150px;
@@ -288,8 +291,6 @@ a { color: inherit; }
 .hero__slides { position: absolute; inset: 0; display: flex; will-change: transform; }
 .hero__slides picture { position: relative; flex: 0 0 100%; height: 100%; overflow: hidden; }
 .hero__slides img { width: 100%; height: 100%; object-fit: cover; }
-.hero__slides img, .banner > picture img, .banner > img { object-position: var(--at, 50% 50%); }
-@media (max-width: 809px) { .hero__slides img, .banner > picture img, .banner > img { object-position: var(--at-phone, var(--at, 50% 50%)); } }
 .hero__shade {
   position: absolute; inset: 0;
   background: linear-gradient(rgba(0, 0, 0, .7) 0%, rgba(0, 0, 0, .4) 47.445%, rgba(0, 0, 0, .4) 100%);
@@ -404,6 +405,7 @@ a { color: inherit; }
 @media (hover: hover) { .places__rail:hover .places__track { animation-play-state: paused; } } /* a tap on a phone must not stop it */
 .places__track ul { display: flex; flex: none; }
 .places__track li { display: flex; align-items: center; white-space: nowrap; }
+.places__track svg { flex: none; margin-right: .45em; overflow: visible; } /* the emblem of the airline, its size stands in the page */
 .places__track li::after { content: ""; width: 24px; height: 1px; margin: 0 34px; background: var(--brown); }
 @keyframes rail { to { transform: translateX(-50%); } }
 
@@ -699,7 +701,7 @@ a { color: inherit; }
 .ring { position: relative; height: 1180px; overflow: hidden; }
 .ring__turn, .ring__spin { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
 .ring__spin { left: 0; top: 0; animation: ring 90s linear infinite; }
-.ring__spin > * { position: absolute; left: 0; top: 0; }
+.ring__spin > *, .ring__spin img { position: absolute; left: 0; top: 0; }
 .ring__spin img { width: 236px; height: 236px; margin: -118px 0 0 -118px; max-width: none; object-fit: cover; transform: rotate(var(--a)) translateY(-464px); }
 .ring__spin svg { width: 104px; height: 122px; margin: -61px 0 0 -52px; max-width: none; transform: rotate(var(--a)) translateY(-464px) rotate(90deg); fill: #fff; stroke: var(--brown); stroke-width: 1; stroke-linejoin: round; stroke-linecap: round; }
 @keyframes ring { to { transform: rotate(360deg); } }
@@ -1204,33 +1206,71 @@ html:not(.js) .list__sift, html:not(.js) [data-ask], html:not(.js) [data-quick] 
 .list--flush { padding-top: 0; padding-bottom: var(--sec); }
 
 /* ------------------------------------------------- while a photo loads
-   its place has the main colour of the photo */
+   its place shows the same photo at once, tiny and soft. These previews travel inside this file, about 350 bytes each.
+   A new photo works without one too: its place is then plain sand until it is there. */
+:root {
+  --p-dubai-skyline: url("data:image/webp;base64,UklGRoQBAABXRUJQVlA4IHgBAAAQDACdASpPADUAPu1ioEckoyGZnAZ8Sw7E8YBVC/bkMGLe6JnD1GabwsxX9j0VT/AaVflMaAM0jFBmfdBzWXKM7uLgcxjbVV4lFhZTUtTrzvacL48EGjRUpZQw+gG6GWJlH40c1ZYjagAAmfGnquYWGt7T1rFRtPZebX9Mcn8vX5nosTZUpxUsF+TMsBO5b140iultHB9P/CgHmwjFnq25E2UHDdngtt4T5bih/CJe+jMcQp7QE/pAWxg5TeaBXWEw0rlYQWK6bK1LnqY0lyiI+rvUwqnSLJpIWHWvkTQwQXg4WPirjfq7cvLRS1IbcYYRdOXYP/0q4Xn+wP5SVndrEqF5dujxP2O0q3/LO1G/lGu953IDPZbYozwebq10nQprLxft+FF0lxcYbk4cn2bEhtIKejbzaA/RECSIJaGsE+7MH1M3OWDmKA9X6V58CvGMYdaOPcnXPeyu4XtoGp+UZe4DhB2MNvNdjG1NoemhpLD0vex8AAAA");
+  --p-burj-al-arab: url("data:image/webp;base64,UklGRloBAABXRUJQVlA4IE4BAACwDACdASo1AFAAPv1epkclv6GjsZori/YficAYGoJyTFAcjBGClGUgmPWQWu1p0OrwB4Yuwhxrvp8xxRSCgWbEiktOrye4VRTXSosm/JAXKXgujslw9CSDixOOI0TKuR1DpmPB9an2EG+uWWTAAADsczYp35nWDMCuIXOjNXqUMbZo/mNeGCOLWMBKqLToaI9NkASwuuynEC/f22uISavvQfOsq3ETgjATRQ/ULxr2usMTAXaHTstHdRCp47HCUVXV8FoFcZwvbr+Dek6/7Cj2icoZ/KvgUATSUWf/cu4Tavniog4c+hQobrFplqkBteXurWZFaaqHHJ9GpwoGlrZlsPE/BI/TAvRNlB5NAi9j/yUofEW1+p9kufIlpeH0NwqUvoY5XWzvSkY5HJMx0rkh6h8RzqNCuh6AwFy9s5zghW5aoQT6q95kq/LYAAAA");
+  --p-dubai-future: url("data:image/webp;base64,UklGRk4BAABXRUJQVlA4IEIBAABQDQCdASpSADQAPulinEckvSEZ/u3F0w6E9IBkp6mKE45V8975JRdOBBZPja07hp7OOuJ5fNjvib+X2yznL5bGrWNOeec9QV0z/SppnCR670L4EDfimkdG1TEAvyR8+2TuBp1QnZMOehUYOPGGzP0V13fAAP7v+a3/+rMVGnYP10qdLjI8/lpoMjOwJYoEGKEg5A92ILXFtUDpOvnDpuM4jAz9SbEvMhZbvY0+Lq32/1VhSH272YAHQ1rwcQqLUt+uZytOoFlosQ7srMdoQtAGWpdBbZCp90wjY7F4aAq4jtFv4BzWh5riODud+NLH7ri6V7KvESyowpTTjI9xg7NUgfHk1VOCqeowbmpVqr9E2kjd6dIcGk+3VWR/zkzoj1PGQhm9AKYEgAF3VfpNvaZgr/e8q1uxGdy0+BRxYBYsvWAA");
+  --p-marina-sunset: url("data:image/webp;base64,UklGRoABAABXRUJQVlA4IHQBAAAQDwCdASpPADUAPvFemUc8oqEabO5Jyw8E8oBihk6ohA8KpRLYcZ71jWK+kzJt/4al3NiyWvziRMASBHJ3OgxvYi/mISf4cWGB/NHusis3VbXU6c6m7yvQ4WoeG3jGKvd8FufJWhw2urZqMVK8ahkzjnVtX1dLAwG5rRrXhUz2/RAA/o03pCeSV8r6LEE/Va4RJXLRSp4b82aO0jcZnTtnwdwOW8JTlW/CeqqSYlPPjq8QdfGrho8Y9m4nkkm/U5vFprDDaGBHZ5SNFWDHlcc9t85/0djTXWulQx6Kb9IgTWUqqDQKagmheTI82hCJE7GjJ5GWcMzoyDB5LFbmJRBBwAtb9X9EcNfdT+glhvg7L81nydYNouqVICqhAdzinWSFqxQYliKOixdib6ap74dM8lCqjD1FXVCw/jr1hAiZ1tY3quA4+htYAN+fZymseY5Umuoaq0BKr1nhJ3GPBP+J6pbR3G7G4eDhA7561fQOPhGAAAA=");
+  --p-frame-park: url("data:image/webp;base64,UklGRloBAABXRUJQVlA4IE4BAABQDQCdASpEAD4APwVqqEiloyIYCZ4AWxBE8YBfAjvotbUpJpZ9rLbQv8J6PArESlothVGaLnYTOJCgFZY+x5iH4H2rYGVtCw/ctAcx8cVq3t9TCl1n3vbi3nzw0t4lm/jxprOKmiY7qwWh4rW/LDd1syGiAP7ornZeIW0xYC4ovsbHaUzYtlCflKTLrWXhqhDqWF58tGNByPqpxix3CEbwciHoMexmhrhFdFZP3GnJkRTNXeXHQB+jm7IXKnenVjP7H/k11JUzyA6lu7Rnl+qK+6r3lDymBOC+LCXgRDa+WurPQydnueIAUUHec1RJ4pus03I5zuN/EjDHovlNrTx7gYpU9O/kFzy9vaPK72XDOjrMwyB4SfzAyjjwJAk3mZxevMfJy37zaZ2Dp03DpUnN56mMMjC5KcCpmppYPzbF2+jmq5EQu4EyG9hAAAAA");
+  --p-dubai-jeep: url("data:image/webp;base64,UklGRggBAABXRUJQVlA4IPwAAABwCwCdASo1AFAAPwVypUeluiGhsZXY40YgiekAuzSK0XzHRUf9PRQGkwQz8J1dJUIOEKTwf2qWuwnRCHKfXjRO0KwCBjGGhFXY6ux+KaE0Nr32CRPDdHDgDvaXGqSATyVrCNgAAP7thoxgA1E8J46IL99FBfRWelje+4OnfduM3ivxMgqimLRn8NKKeW/xULoDkgBRW62gIG0+I/yLwaT53EbgsWI4YEYwwxayIpWD146WXUojtxmtKi7KihihGfXvwWJ0RX8nNHGjf+sRKGfe0kS7ALQ7mYauthETyCEa6Y0TI4KD48ohl1aV+yJvsdLbyxhF1W336pt+YAA=");
+  --p-dubai-desert: url("data:image/webp;base64,UklGRhIBAABXRUJQVlA4IAYBAABQCgCdASpPADUAPvFipEckoyGabiSQSw8E9IBi54ivazc7WVyhv/zuwZKHq1uln1IOrj7pWp0h7OJFS4HEWh0KGlpM6CAqu88GZ930xTyxgD80ve/Z2XiAkm8AAP7vs4PHxx6p9Roeo3szP+CyHijxLCV3vCTHUJYUrKx/nt8Q7uawYjaVX2IEed3eTZaA+g4SBMN8lA6sADcYVlrvaiejKD94LH0svAeuUWHhdgC2PGZlzhc87jhNUtU01ydO4wOEvBLpp8HLrIt+EzYLu41eiH10CEalNITpLkH9CcBhNDrXqQy0iO+cBxw7va0jXbcL9sv4jHtu4KuehqYDkPoMb/r4AAAA");
+  --p-dubai-quad: url("data:image/webp;base64,UklGRhwBAABXRUJQVlA4IBABAAAQDACdASo6AEkAPvFgmUckoqEabE5ISw8E9IBhllOoqw1sWAIY4/s+xAMD8YxtVfvxNw2mlAEHVm8yvvBA9OcViWKN8a6/6dFmdWjPR4vniSJORvrl0n37RASpCaYLfg7ZfvxqPIrMCAAA/up23YTn7L6tAgsy2/z1TTZEkyxwAg9O3AtgP5PRspgDqKvffbfov7oK6bdBvZYXS4ViW3kb5eL+a2o9sZ85+o4R6IVEog2/7L48uXUJ+QPQHgCC3j9wimDt1iFyVw25HkRG4Yy/8LfSkoxaXnPmhOO6D8hT6C/plAEBnyxw3ir9awqPo4Kk5A8Io+ycIxmpqkE/xMpNK4NVSea4AIPux8HyEgAAAA==");
+  --p-joburg-tower: url("data:image/webp;base64,UklGRpABAABXRUJQVlA4IIQBAADQDQCdASpPADUAPuVWoUckoiGbPAaoSw5E84BgEEVocUmk5TUcifA1SWhTjq3MwAwpsUNHevNSIlY1tTBauL60BYpBCdoQWpQYs/N2kyT/mbY3QEyeeOvc/biF9ANH/YAdk5dEzknqV54LPJY59p8q9O8VZsp+uAD+YRupA4hARZzeqidGHHCVyGkIhZF3xaJ0wAS1FZq4f8aCzmUm7LDURg5NPIg7ZFo0xlCQJZGP1GU/o5ZX3pRggKOwd2cukCy/HqXeEERH893NNuwQp7JEkHStla1t67tlphF6Kp6IxlFZWe4G51jwlgPy7KwJlziyDEldyRGAh598V5xT+FuFJmWD4dsUqw6MjXlDWdE++FMYEAsCEeB+2TkNgXgWT4OlazgbdAptOy2s0Z7AmJEYR2DHidfPLdDzX8YPNefc5+6l2xRTCWbYZ2OWF0iYbOhuU62ph/0Ziv3SRkqmJf/j6mC7i4yS94hIRtI+KtXuJVNN6RQmVcDq6KrQRjsViDoFS0AA");
+  --p-joburg-skyline: url("data:image/webp;base64,UklGRtIBAABXRUJQVlA4IMYBAADQDgCdASpTADIAPtVMjkckIg6u/CGGonlAMX8bgQhOb4j4K/kQLQDYtwHhqs7d4LyAVk+CueZ84AwgtMorpGoRc96xHa+BAzVFLGNxrPM/UCwIYa29f4vjnoWbwbm3CpRW2JMptOXZoFc8J+tVVtNZku184FmKP152PQREAcYAAP52PzBQW8ZGsM+soqTnGx6rzYC09FqtC778/KKJGkmj4Gw9gpkLtXwn5d3jf3EI60Kr5XJJzPQfYCy+3Ex1tLIXXrv3eeMgD5H1+WHZ37XqeULQHWX6xwqwVi5Rj/cmyLEamwub7IT9RmqU6Rd4lAqtjHW+jsqXiespScpKgLDCKsoT2MjUErkgJJHWZHjAcjyPVBkMbczUWBUOEZbDDLTRcGLyqOYblSil2oD9HEWu0GvkUhrKXbO1T2EU8yfahhqDZPqgHD69udTxtnjGw95dFUMaGb0E8SmUE9VjwTZUo07SJjEhBn0YyAm9Ic5EcEVxnBIAvdopTTELNXF3aB39rplZeEtHspEnmFIQzy7rdyI3BIF9csOrlwwdrZwk6DZScY60ekivlUFAzLDYDbN5WjCg2YhJs8dlBtkcM7zWYOPmAAAA");
+  --p-boulders-beach: url("data:image/webp;base64,UklGRroBAABXRUJQVlA4IK4BAADQDgCdASpPADUAPvVel0clIqEabO0kUw9E84BleA1//Vxoe1q4P8fX202OS8DigIU0D2eF4Z512u5iklEhhkqd6SzQqNsGw16mzIsOvRI6xv3adgX89KL2AcWe7v2xNe41ApFcYFqLaCmNRnfgg69ouWWLMv/ysJkosL/WkvGAAP7o5IYd4PeY/m30Jn9fe5aKQ4vBgrbm/CWdKNyZ2uwIHhki7VJNu2bfUed8IauUFHxZjeEtnj4sZ431fGBBNsPB90q4z9C0f0htmPPgOhIfbS2blgLMnrnHIllkcpw5yzCgrobCWMA5lCzyVXNC+6H2z07PyGjfPR0A9XdG2Ta32niL6rL7hRtSTAeqSyyMVI4VpsnDiyRijQBGv5OnOuXbUbzMc1BaFjy/uPLviqzaKSgH2shEYWb9XmrXT+c59fzcooyWD7bwMkJxh4AY6EpW4rX5a6ZadF2xMUAiNqQw5KMWpdnMNFLj7RFSicNmU4fLSVuXwfVlssu7pHHEknetn+AzKJKTBdkZY0Mw90VuDaMBRSQ9uGy0ctEfMXvhofKT+umIIze0FojK0AAA");
+  --p-abidjan-taxi: url("data:image/webp;base64,UklGRmYBAABXRUJQVlA4IFoBAADQDQCdASpPADUAPvVenEcoIqEb+qzMgw9E4AuGQdkRqPjfMDgF/O9IcD9fztEY9co29EIW77qzaEfLZjzf4f0c2j6+UlQjDRttG+nX/jDmnz03OArwAaHvbCALI9nwrtfzN0MKKYrgwOOCqLFG4UmJp/B4QpCuAAD29ISpdIhM6KrVTpoJw2WEKkdX9LnTltgac8x7hBZWGSe9dtyhytkVGV28CQltP0YwvY6DoypYs70r556r4nRDYx8GasJAV4RuWVnCt0l3QGP0QL9wWMCBzYIAbslDx3d6Pn69TcFKk5jVIuXoqV0pHOwV1gxcoCx2quGa3lh4NFzhEISE1EBWNmBY3NmhEV/pTpUJMk1RH2M3WnaS3WOqatqSnvBkUzGioYpoxMKCW3X3F0FtjJfM5cW+YDVB/avuReDevtbvzms+p3eVkueBJqCrex+6NhXbSh0BlPsdGAAA");
+  --p-plane-wing: url("data:image/webp;base64,UklGRg4BAABXRUJQVlA4IAIBAABwCgCdASpPADUAPu1ioEckvSGZnAb90w7E9IBkojbpZCqQgrSdC8qbFUzNMU16LQUHkAjX5Cedf+kVm811GCpj5wnZfQgU48+RpvlMkI/vakRVWBPl4uDKTPdkAAD+8EwnwYATUve/SUGhrozGGZluUNOxE1YZd2gqBxo6GZpQEdgYCxlp6ytSZUNevPdTn1FeTi3SiM69ecI0JRoWSdzZRlkFFUUF6Iol3WmZf2lcZbmYb4O3p2A98G1oO6wLPZdVRbmDet+wE43y7kApKbgjU1pqN7R+/pn9jDxZTY7d9AXxXcKurhqaBKV2cQEliKTM2XmBS65rzBORJ1xbUtgAAAA=");
+  --p-hotel-pool: url("data:image/webp;base64,UklGRqYBAABXRUJQVlA4IJoBAAAwDwCdASpPADUAPulck0ckoo5lgoAlh0J5QDJwgFcIaH5BLOYXJPucWrVm/qn7e+DI7GIogjE0lK2Ibxzs2uvCls1WjeOxmvuj3/kReg0dGyqMtaXLePtxt9dTKvAWQGvqM2K/JJo6Li7cZ89aQc9kTevSe9CBjg1PQR+8Iha5BZAAAP7qg0QTIcqBqHoGniJHb6LMasuqTBWq9mh+JulI+8wfGpMEh90UBp33t5Efcvg7U01bbDHqRkDIpqdRpT758SRzhlM+DErc++XwiWjDE6lHvy0xpFLpxjtuWG4EXDN7PsRanAJ7ingZcQf90Bno7BfLXDgk+A+tGKvMNyfdKxOcJxQ2sbFCtIBQQvY4oeePohE/uplG6UJsB5/H8Ar3RIs8eW8mZ8u78GEZ3anApeNXrjwSsYmjXgGcLIH1lcAAMKs0nbSn/l2JSU+Bjr6IS+uw2B9BxmRAfkYlvfklf7QJPgqo2lwNzmlBXsmG2S5I8ALTy06Mb/RaXRJm9AsHG5uu44hihPcn1cZBYYxohajz6aKYbuVgAA==");
+  --p-dubai-downtown: url("data:image/webp;base64,UklGRiQBAABXRUJQVlA4IBgBAADwDACdASpLADgAPslGlEcjoiEdnw6oOwyE9IBnd6e+4zXIFPJYUWu3pJ/6FOxYZmw8+fZUXrxUJq1m6B+7mK0WYuJaUw3fE+Hn6L0TQ5OQPyO6Bnn96OXRlGHyv4GKOFxMH19SiOVGqMFSjXQV4KyAAP738VCiYdYvUJQX6zQ36QLLHCSuC+/QcRxEVdwARdOq/d5YmRceGI+C/ajqMCwjU9uCcLCykv9ku3JR6EwaZ0H2/DOoVJeAOAJwbrfHHdcXbMJcjxottMDpTeoorZMDa/Dyesc44SRiwVps6WTUuDpz6enPbFHoYfksTAFVcRGVDX/7f4hF5dQfqibMc4eGf1mjpivvf1pQAWEkS6fZRQhVTmgwAAAA");
+  --p-london: url("data:image/webp;base64,UklGRmYBAABXRUJQVlA4IFoBAAAQDgCdASpPADUAPvlmnUclIyEZnK2AUw+E9IBiT3n6iXi1lphIxRJgSfGjAtG8Bq9PyorbFX2kimoplN2on62gbb9N1d70JpHWZAb5tfv/zi1FcDV3wE5Eo5vDAGQDGeKFZBUNF1mYioJc5ELVY5nwLnU551vd11xAAP6xOa9xMDYFerfceCNg6hmEWBBeEH0vlPNIVMg2o3a0A1iU24tDdEw+rpkhx+/nl1L826etBCaGBcen55ma1SWkOpMijHltOhZoFksfhsEynSrRlA7u9ZsEMiq3aMMcUugYGuoBEK2JnIKoXluNlawxp1uzD/GxAHHG96RDLco0KUkY4roS7qO4oJ0CQS5WYpwDt7OuMzon2isPYs+ywGFW/5v7waEKn3AvLpCt1BwyOZ5fSAZxZGzNwkEmWj56utg32avFuXSBRl/IWixiPA0FoELG/2YEjlLV8hyAAAAA");
+  --p-paris: url("data:image/webp;base64,UklGRjwBAABXRUJQVlA4IDABAAAwDACdASpPADUAPtlWl0c/sqEczAb9+w2E8oBjHBXom1RPf2mqyNuPhkjoH2XoJqDenfU4Lm3IeaOiWPpdDn/jm2u83i/wooM8InJtKy+T07e6ajJByGhKXfibsqc43b3oCBVuK7Jt7ttAAP7rRn9sghdluuuBCsqwe80hpPXTZuskVyVkTtn5VLWTM2f/anpM1zBt1VZn6zwuMXdjYD/We7ZcVjudf8RfkObkReNSWOlKnmg1mEPTxHgpguusS9f45kAtbyiD/7mXxDThgR7THHYvSEfeYbo9L6ql8/DJHfYvgZ2Lom8NuBuRKuOmELl03p42WaidwCWno9X9wLerHB1i9Rm0rd22aN1o3gbD0AQ2zAqAl9pXwF5vhh0juqrHzygMC/Kic3I6GYhsGTAA");
+  --p-istanbul: url("data:image/webp;base64,UklGRoQBAABXRUJQVlA4IHgBAACwDACdASpPADUAPwV0okclo6GYCzWYWxBE4AvgQwEoExgfmOur/+NL0DsR9VGRLKqXUtl92VV8vrcIb9KrgwkrPxwq7O/d/4T0bMC12Dzs8CBZPEMP9Xb/jfEnKgKvTKBKkaeWjayFcACx1kacAAD+z0GamKV9P9vGHtID+zjotfo5yKLh+U4oIucB6HQEI3eO3AaYSpiJEpqRt8kVwClcroEKZb+Pcw0vSpRxpo6qVj1FomVEBEVNUwgNMO+GcLFgTKPiHo2+R26HxihULpqUlN4RHpXljfXCRTe+dNRlto6lqz2oprfGdpFdC5lVfOcPMMFDkiZmw6vTqwJy+i/kFJ8BhpJsscY1MOHMH0V2/EhcbNiEJlDvBQ1S2/MupJE29tiOKakEV/JkVt8DVAMznJrD8Cyo8lzTPA9nYkC2GpargQTHaGDSVy6JudoCfr0TlpjjCTX27B6m10L4Ex7u0LHdMrD6+Q9o8Yfi2tH1u826K9FmmYAA");
+  --p-berlin: url("data:image/webp;base64,UklGRmwBAABXRUJQVlA4IGABAADwDACdASpPADUAPulilkckoyEabsW0Sw6E9IBj7kfIjVUlJfqO4LkcrXl2j95tRpriYHIv44oPwfuXyJ7PWbtIUAcZU56XsKuZqOs0Gip0JHPtUnRpmYYSDP2wACvsSSo/o+QhCuizZ++RgosRQsaAAP7nxEWmKN/JG3J886Jjqp7e5xbTnhKVECrkaMpYgxt15XsWDg6lBvVO6xoFzdw2KpYMfsNvYQYC8UiuAjTiyP5Nub+raCk/PHhF91Xrkx5p7UXaWTJQvlR5+TusQlXAo5Jv8lGRVWjlP6PvILAajObe+ND9lrSVG201MxHnz9qhcNsfIvGCKfJlStWVtPpdsUJQbF3Jhk2Ips38LW6St1glFosMqMjeREhVoewJmpV92o6NxQ65TE5AIKXk+6ISfn2w7X4fqDn92k1KHfE6JoZ3KerZZqb32/RpDcK8JDNTY3phyk1suQU4JzlCIAAA");
+  --p-kenya: url("data:image/webp;base64,UklGRgABAABXRUJQVlA4IPQAAABwCQCdASpPADUAPv1sq0cltyIYzFzlcw/E8oBh0kVA+jz+lvUBcqPc+AfWRmhMAlNMAeXTz+Xan31C+rnM0mH6uGTOKtM2yzC6otZsDLeBTFtMQMAA/ucL5X3RGkSal7LUyTEPl4JD7AvNjKY+D/YEY/Yy0/WB/E1hwco8JSxVBJfGrDbJPitD/IsFTT0w0EB7z3C9fVehtenmLp2nT/6USzSb4XTvoO1gGq+NSCak6XSjdd1Kp6uzo736udanS4PICgRyZwr/CPuMrpBlZaVBfCNOGlTVBZDuk5UePvC5jv6RCLYXZg0ADxClbU879+yRAAAA");
+  --p-ethiopia: url("data:image/webp;base64,UklGRv4AAABXRUJQVlA4IPIAAACwCACdASpPADUAPwVurU61oqIhKbVa2rYgiekAyvNT2HHPM9HQQdM00uggOoym8yV+8CrcX42rx5JysV6mZ/clSTkEHAn5xOlCyvZ3oMAA/mR5yTvAf9/PvvctFHj7sescHfe7YEwFPAMEK1GP8L9kIIq/XjHzjuzEan3EgdTLUDa3M06VRHBQYzXP6UTOTK7uo4ISoKdmRzedk2eRiaE6TO3gcLcliRlGNbRCmE+GfUyVQhGo0L0+US7x82IxvF33qQ3ggRGlUraE8MlSCQV+wcHFZC9OrYrhxyS7v5Vb8WI5K54rTgWBT2WsyUx9qYAAAA==");
+  --p-china: url("data:image/webp;base64,UklGRowBAABXRUJQVlA4IIABAACwDQCdASpPADUAPtlYlEckIqEdm06oQw2E8YBYNjJob4iimcWBhW4RmGcmVgETmOBaRsUes3HXorNTx5TZhaWqetUVbZaaPaVUKIoZ39pThEOi9r/EHlSqfdwylB0x0MrqopYC/rtntqVcZlZ4tqguuztjCxJQAP5wr+/j7fRttbBw0WoNxagTei53Ko5Zz3TSzrHwpuJKF/2Sbkd7XhPQOi3cFUis5rjhWmbQ/FvtLaRwwXOateLgmvk75UMiIHzIIQ8JPQwas+mat2zpj1IO4/HLlnTQxK+gBdVgKUGwMMDP2ElK7g8EvPlVcg6dBhPkaRTiYlGtQnD6iVmvz5ByatpQY8aER2RLOkGJixmAGRlfdsNyPMJ2MQDmoy327YSQadAay26f/SHXwKA6GANAJOryEpsyEUOotZexx9I0Nkn8lOgMF92gpJ6PcFcVOhqkRNAWqHnQ2WoBTLMI2CWRvl50v0JAKOaxVfNf+ci/lCy6YR8x+ggkHB9it6sgAAA=");
+  --p-victoria-falls: url("data:image/webp;base64,UklGRjYBAABXRUJQVlA4ICoBAAAwDACdASpPADUAPuFan0ckIqGbPSaoQw4E9IBixig36xRWp/1afqRLVGyRMefddUIw28f88/rmolmC9ZefzBo0jXhMxTaErJjVDGZTM9iuiLVW0K983ki0O5B1TjU9IENkdxKGtweKc8kAAP73BHK+OXYYdILYgY8u9KSKt65ZQBrklZ+b65qgIS0Tq+YhKIe0+nnPv2vzk+WRd6UkZqHaHcuv7ZwEMxVG23KLPV0V7RCReWLH37iNnkntdCcmqEe63zMc6fgmYvMHpN7f3sDl6wnrLa2k2qMjjCW1m6JZNIf0hU/3+bqiSQkLyOHPZ/PxB96Uy7SOCs3Pzaw211P91mgLTNNc0GBkSZX5K32Je94+8xwBFTHD6Nokmad5jvZjQSnrU7GUtcAA");
+  --p-cape-town: url("data:image/webp;base64,UklGRigBAABXRUJQVlA4IBwBAAAQDQCdASpWADAAPvViokclIykY7Z4Akw9E9IBhxr/VjgfpYZ4aQFfaMUfLonRKW9DcmYxKetlAGFymU6r1LJeLYknb2OhPd/v0CmD3yCfGEAvMxNR7md1Jd4uLKmDUrNv9W/Wh25kCx76uS2p6HXa9gAD+1Lmj1va8M487Z4wZ5zx6cNdd02a1EwClKLGvtEcYouecc+lYNoefDNEvDk+HrGqHxveAwPrR8AqVXOATDMHPyqSaqM+yYDi+wmKiMnLbpbM67aGnWO7GZmoKuSvMxFkbOHVP6uEANHmNHvzfZPwQGYuBo4iNtJRf3WoUIC28zTv7bin3SE2b7oWN9wPcNaZjav9bxUs/34W0Zyw+oUNZdMWqbOp/J1JAAA==");
+  --p-hotel-room: url("data:image/webp;base64,UklGRqYBAABXRUJQVlA4IJoBAAAwDgCdASpPADUAPwVuokmloyGXOq4sWxBE84BiSiGkHQzE0GC7jMfVgbHxaRCTr9ud19DOU/YnZ9ziJscf0FUFHkYPSitysHUkSv6qobRsKZ6qTJvArky/tBdQZfFxFMRcJ4f5oIydcsqz48rSoNAP1xGCRxaLxrHPtAD+8NE9o4m/KClRRZYGrHauQ4ph0Imlc0FXjLz+I7+5LRFLr75XLOef8AD0FgCIUDRiSUvYO1Ef3lr3C2i1fubmFWl0a31W50lwq2f/OYCqo30/AqjsWnWLqDmXHZ7D19Cqdj+on9o0bPX4n5dI+i/6/FlnZXpBMZ2TJnVG7/e2l59rRwuuVa4j2BeG4KxHVAOJRRFLqPzrR2CBkLRshG06/DEPejYsVwHux6NXHvU5WlsbYm37IQRWvas/WMtROPdgQhBBot8zWw5S87QCaR+htheJ57RUY9WOtpQCvHMwRZTi0I4yIEBdmRO5BYQ2pzQKbn2KVux+FGKe2/67KVwm03rlw92P+6Izae2J68Q0xbH5F3DcxrbNKnOyJOxgAA==");
+  --p-film: url("data:image/webp;base64,UklGRkABAABXRUJQVlA4IDQBAACwDgCdASpQAGQAPwV2qEslu6GmK/dqi3YgiekDsB3l9slKPIJeYgdzeIUsREq/fYPdekyvJuLFEpU53JW9rLXRb2QiKBkIEHZAFyavC0yRjT1lU8H8EIkGMI92QMBQ5hyfUgmmOL8BiVjPsrS0QzSmmRZWYs/hOb+xonJuUhAA/uigNCaf542CqoiIisuBlC+7Q7OOAP33oGhNH1CydVpgiBBiHZNgkiCW+8hTwBvYHLplKV38OkVxDvjuoXPACjGV8g/SJc7ofA141ngcCyOTy27ECQGUp8lAem6E7zc820aIWb6fLkt54+YrrJc+SVmJoAjLC7cmA663Xd2Hl9ulINsdt1O2Cl917LfyCH0ojEluRRbLbA7feUTIIMSH6iD0m5nksjkfDvuOn5rHDgDsfAAAAA==");
+}
+.reel__film { background: #2d5147 var(--p-film) 50% 50% / cover no-repeat; }
+/* --at is the part of a photo that stays in view, --at-phone the same on phones */
+img[src$=".webp"] { --spot: var(--at, 50% 50%); object-position: var(--spot); background: #e9e0d8 var(--pre, none) var(--spot) / cover no-repeat; }
+img[src$="/dubai-skyline.webp"] { --pre: var(--p-dubai-skyline); background-color: #6b6560; }
+img[src$="/burj-al-arab.webp"] { --pre: var(--p-burj-al-arab); background-color: #346378; }
+img[src$="/dubai-future.webp"] { --pre: var(--p-dubai-future); background-color: #6b7274; }
+img[src$="/marina-sunset.webp"] { --pre: var(--p-marina-sunset); background-color: #705f4a; }
+img[src$="/frame-park.webp"] { --pre: var(--p-frame-park); background-color: #757f7c; }
+img[src$="/dubai-jeep.webp"] { --pre: var(--p-dubai-jeep); background-color: #bf9d91; }
+img[src$="/dubai-desert.webp"] { --pre: var(--p-dubai-desert); background-color: #9b7666; }
+img[src$="/dubai-quad.webp"] { --pre: var(--p-dubai-quad); background-color: #b6855c; }
+img[src$="/joburg-tower.webp"] { --pre: var(--p-joburg-tower); background-color: #94959b; }
+img[src$="/joburg-skyline.webp"] { --pre: var(--p-joburg-skyline); background-color: #75604c; }
+img[src$="/boulders-beach.webp"] { --pre: var(--p-boulders-beach); background-color: #868e8b; }
+img[src$="/abidjan-taxi.webp"] { --pre: var(--p-abidjan-taxi); background-color: #645462; }
+img[src$="/plane-wing.webp"] { --pre: var(--p-plane-wing); background-color: #afb1c2; }
+img[src$="/hotel-pool.webp"] { --pre: var(--p-hotel-pool); background-color: #8e9d99; }
+img[src$="/dubai-downtown.webp"] { --pre: var(--p-dubai-downtown); background-color: #b8b0aa; }
+img[src$="/london.webp"] { --pre: var(--p-london); background-color: #9ca0a1; }
+img[src$="/paris.webp"] { --pre: var(--p-paris); background-color: #827b8c; }
+img[src$="/istanbul.webp"] { --pre: var(--p-istanbul); background-color: #6e90aa; }
+img[src$="/berlin.webp"] { --pre: var(--p-berlin); background-color: #8c908c; }
+img[src$="/kenya.webp"] { --pre: var(--p-kenya); background-color: #8b684f; }
+img[src$="/ethiopia.webp"] { --pre: var(--p-ethiopia); background-color: #909fb3; }
+img[src$="/china.webp"] { --pre: var(--p-china); background-color: #716c4a; }
+img[src$="/victoria-falls.webp"] { --pre: var(--p-victoria-falls); background-color: #66686c; }
+img[src$="/cape-town.webp"] { --pre: var(--p-cape-town); background-color: #807571; }
+img[src$="/hotel-room.webp"] { --pre: var(--p-hotel-room); background-color: #6b6561; }
+@media (max-width: 809px) {
+  img[src$=".webp"] { --spot: var(--at-phone, var(--at, 50% 50%)); }
+  img[style*="--pre-phone"] { --pre: var(--pre-phone); } /* some pages open with another photo on phones */
+  .js .banner > picture img:not(.is-there), .js .hero__slides picture:first-child img:not(.is-there) { transform: scale(1.3); } /* motion.js lets it ease back when it is there */
+}
 /* A photo with a clear copy for phones: the wrapper itself takes no part in the layout */
 .pic { display: contents; }
-
-img[src$=".webp"] { background-color: #e9e0d8; }
-img[src$="/dubai-skyline.webp"] { background-color: #6b6560; }
-img[src$="/burj-al-arab.webp"] { background-color: #346378; }
-img[src$="/dubai-future.webp"] { background-color: #6b7274; }
-img[src$="/marina-sunset.webp"] { background-color: #705f4a; }
-img[src$="/frame-park.webp"] { background-color: #757f7c; }
-img[src$="/dubai-jeep.webp"] { background-color: #bf9d91; }
-img[src$="/dubai-desert.webp"] { background-color: #9b7666; }
-img[src$="/dubai-quad.webp"] { background-color: #b6855c; }
-img[src$="/joburg-tower.webp"] { background-color: #94959b; }
-img[src$="/joburg-skyline.webp"] { background-color: #75604c; }
-img[src$="/boulders-beach.webp"] { background-color: #868e8b; }
-img[src$="/abidjan-taxi.webp"] { background-color: #645462; }
-img[src$="/plane-wing.webp"] { background-color: #afb1c2; }
-img[src$="/hotel-pool.webp"] { background-color: #8e9d99; }
-img[src$="/dubai-downtown.webp"] { background-color: #b8b0aa; }
-img[src$="/london.webp"] { background-color: #9ca0a1; }
-img[src$="/paris.webp"] { background-color: #827b8c; }
-img[src$="/istanbul.webp"] { background-color: #6e90aa; }
-img[src$="/berlin.webp"] { background-color: #8c908c; }
-img[src$="/kenya.webp"] { background-color: #8b684f; }
-img[src$="/ethiopia.webp"] { background-color: #909fb3; }
-img[src$="/china.webp"] { background-color: #716c4a; }
-img[src$="/victoria-falls.webp"] { background-color: #66686c; }
-img[src$="/cape-town.webp"] { background-color: #807571; }
-img[src$="/hotel-room.webp"] { background-color: #6b6561; }
+/* The page of a place keeps its room until pages.js has written it */
+.js [data-place-page]:not(.is-made) { position: relative; height: 100vh; min-height: 600px; overflow: hidden; background: var(--dark); }
+.js [data-place-page]:not(.is-made)::before { content: ""; position: absolute; inset: 0; transform: scale(1.3); background: linear-gradient(rgba(0, 0, 0, .6), rgba(0, 0, 0, .4) 50%), var(--first, none) var(--first-at, 0 0) / cover; }
