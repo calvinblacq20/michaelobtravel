@@ -1205,6 +1205,9 @@ html:not(.js) .list__sift, html:not(.js) [data-ask], html:not(.js) [data-quick] 
 
 /* ------------------------------------------------- while a photo loads
    its place has the main colour of the photo */
+/* A photo with a clear copy for phones: the wrapper itself takes no part in the layout */
+.pic { display: contents; }
+
 img[src$=".webp"] { background-color: #e9e0d8; }
 img[src$="/dubai-skyline.webp"] { background-color: #6b6560; }
 img[src$="/burj-al-arab.webp"] { background-color: #346378; }
