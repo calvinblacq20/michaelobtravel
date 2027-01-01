@@ -611,10 +611,6 @@ a { color: inherit; }
 .reel__film video, .reel__film img { width: 100%; height: 100%; object-fit: cover; }
 .reel__film::before { content: ""; position: absolute; inset: 0; z-index: 1; opacity: var(--on, 0); background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .8)); }
 .reel__film::after { z-index: 2; opacity: var(--on, 0); }
-.reel__film .clip__play { z-index: 3; transition: opacity .3s; } /* only there when the film cannot start by itself */
-.reel__film .clip__play.is-on:not(:focus-visible) { opacity: 0; }
-.reel__film .clip__play.is-on svg { display: none; }
-.reel__film .clip__play.is-on::before { content: ""; width: 14px; height: 18px; border: solid var(--brown); border-width: 0 4px; }
 .quote {
   position: absolute; z-index: 3; right: max(var(--inset), calc((100vw - 1530px) / 2)); bottom: calc(var(--inset) + 90px);
   display: flex; align-items: flex-start; gap: 12px; width: 652px; max-width: calc(100% - var(--inset) * 2);

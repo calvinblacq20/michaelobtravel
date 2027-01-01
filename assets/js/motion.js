@@ -284,56 +284,54 @@
   /* ------------------------------------------------- the film that grows */
   $$('[data-reel]').forEach(function (reel) {
     var stage = $('.reel__stage', reel), cell = $('.reel__cell', reel), film = $('.reel__film', reel);
-    var video = $('video', film), still = video.poster, cur = null, loaded = false, near = false, tap = null;
+    var video = $('video', film), still = video.poster, cur = null, loaded = false, moving = false;
+    var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
 
     function source() {
       if (win.innerWidth < 810) { return video.getAttribute('data-phone'); }
       return win.innerWidth * (win.devicePixelRatio || 1) > 2000 ? video.getAttribute('data-uhd') : video.getAttribute('data-hd');
     }
-    function play() { var q = video.play(); if (q && q.catch) { q.catch(function (e) { if (e && e.name === 'NotAllowedError' && film.getBoundingClientRect().top < win.innerHeight) { ask(); } }); } }
-    function ask() { /* a phone in Low Power Mode will not start films by itself: a button does it */
-      if (tap) { return; }
-      tap = make('button', 'clip__play');
-      tap.type = 'button'; tap.setAttribute('aria-label', 'Play the film');
-      add(film, add(tap, icon('play')));
-      doc.addEventListener('touchend', function again(e) { /* or the next tap anywhere, which phones accept too */
-        if (film.contains(e.target) || !near) { return; }
-        var q = video.play(); if (q) { q.then(function () { doc.removeEventListener('touchend', again); }, function () { /* this touch was a scroll, the next one may do */ }); }
-      });
-      film.addEventListener('click', function () { if (video.paused) { play(); } else { video.pause(); } });
-      video.addEventListener('playing', function () { tap.classList.add('is-on'); tap.setAttribute('aria-label', 'Pause the film'); });
-      video.addEventListener('pause', function () { tap.classList.remove('is-on'); tap.setAttribute('aria-label', 'Play the film'); });
+    function picture() { /* the same film as a moving picture: no phone setting, such as Low Power Mode, stops that one */
+      if (moving) { return; }
+      moving = true;
+      var img = new Image();
+      img.alt = video.getAttribute('aria-label');
+      img.onerror = function () { img.onerror = null; img.src = still; };
+      img.style.background = 'url("' + video.poster + '") center / cover';
+      img.src = video.getAttribute('data-moving');
+      video.pause();
+      film.replaceChild(img, video);
+    }
+    function play() {
+      var q = video.play();
+      if (q && q.catch) { q.catch(function (e) { if (e && e.name === 'NotAllowedError') { picture(); } }); }
     }
     if (win.IntersectionObserver) {
       new IntersectionObserver(function (l) {
-        var on = near = l[l.length - 1].isIntersecting;
+        var on = l[l.length - 1].isIntersecting;
+        if (moving) { return; }
         if (on && !loaded) {
           loaded = true;
           video.poster = win.innerWidth < 810 ? video.getAttribute('data-poster-phone') : video.getAttribute('data-poster');
-          video.muted = video.playsInline = video.autoplay = true; /* iPhones only start a silent film that stays in the page */
+          if (apple) { picture(); return; } /* iPhones and iPads often refuse to start a film by themselves */
+          video.muted = video.playsInline = video.autoplay = true;
+          video.addEventListener('error', picture);
           video.src = source();
-          video.addEventListener('canplay', function () { if (near && video.paused && !tap) { play(); } }); /* asks again once there is something to show */
-          video.addEventListener('error', function () {
-            var hd = video.getAttribute('data-hd');
-            if (video.src.indexOf(hd) < 0) { video.src = hd; play(); } else { video.poster = still; }
-          });
         }
         if (on) { play(); } else { video.pause(); }
       }, { rootMargin: (phone ? 1600 : 500) + 'px 0px' }).observe(reel);
-      /* iPhones stop a silent film that nobody can see yet and do not start it again. So ask when it is on screen,
-         and keep asking until it really moves. */
+      /* a film that is there but stands still while somebody looks at it becomes the moving picture too */
       var timer = 0, last = -1, stuck = 0;
-      var check = function () {
-        if (!loaded || doc.hidden || tap) { return; }
-        if (video.currentTime !== last) { last = video.currentTime; stuck = 0; if (!video.paused) { return; } }
-        stuck += 1;
-        if (stuck > 12 && video.readyState < 2) { stuck = 0; video.load(); } /* nothing came for a long time: fetch it again */
-        else if (video.readyState > 2 && !video.paused && stuck > 2) { video.pause(); }
-        play();
-      };
       new IntersectionObserver(function (l) {
         win.clearInterval(timer);
-        if (l[l.length - 1].isIntersecting) { check(); timer = win.setInterval(check, 700); }
+        if (!l[l.length - 1].isIntersecting) { return; }
+        timer = win.setInterval(function () {
+          if (moving) { win.clearInterval(timer); return; }
+          if (!loaded || doc.hidden) { return; }
+          stuck = video.currentTime === last && video.readyState > 2 ? stuck + 1 : 0;
+          last = video.currentTime;
+          if (stuck > 2) { picture(); } else if (video.paused) { play(); }
+        }, 700);
       }).observe(film);
     }
 
@@ -922,30 +920,32 @@
   if (!first || first.complete) { begin(); } else { first.addEventListener('load', begin); first.addEventListener('error', begin); }
   win.addEventListener('load', begin);
 
-  /* Phones show a light copy first. The sharpest copy of what is on screen follows, one at a time,
-     when every photo of the page is there and the film runs. */
-  if (phone && win.IntersectionObserver) {
-    var queue = [], fetching = false, reelFilm = $('.reel__film video');
-    var sharpen = function () {
-      if (fetching || !queue.length) { return; }
-      if (photosLeft || !queue[0].complete || (reelFilm && reelFilm.src && !reelFilm.paused && reelFilm.readyState < 3)) { win.setTimeout(sharpen, 500); return; }
-      var img = queue.shift(), before = img.previousElementSibling, from = before && before.tagName === 'SOURCE' ? before : img, copy = new Image();
-      var next = function () { fetching = false; sharpen(); };
-      fetching = true;
-      looked.unobserve(img);
-      copy.onload = function () { from.sizes = from.getAttribute('data-sharp'); next(); };
-      copy.onerror = next; /* the light copy stays */
-      copy.sizes = from.getAttribute('data-sharp');
-      copy.srcset = from.srcset;
+  /* Phones show a light copy first. The sharpest copy (img/sharp) takes its place: at once for what is on screen,
+     and for what comes next as soon as every photo of the page is there. */
+  if (phone) {
+    var light = $$('img[data-sharp]'), fetching = 0;
+    var away = function (img) {
+      var r = img.getBoundingClientRect(), w = win.innerWidth, h = win.innerHeight;
+      return Math.max(0, r.top - h, -r.bottom) + Math.max(0, r.left - w, -r.right);
     };
-    var looked = new IntersectionObserver(function (list) {
-      list.forEach(function (x) {
-        queue = queue.filter(function (i) { return i !== x.target; });
-        if (x.isIntersecting) { queue.push(x.target); }
-      });
-      sharpen();
-    }, { rootMargin: '200px 0px' });
-    $$('img[data-sharp]').forEach(function (img) { looked.observe(img); });
+    var sharpen = function () {
+      if (doc.hidden) { return; }
+      var reach = photosLeft ? 1 : 1500;
+      light.map(function (img) { return [away(img), img]; })
+        .filter(function (x) { return x[0] < reach && x[1].complete && x[1].currentSrc; })
+        .sort(function (a, b) { return a[0] - b[0]; })
+        .slice(0, 2 - fetching).forEach(function (x) { swap(x[1]); });
+      if (!light.length) { win.clearInterval(clock); }
+    };
+    var swap = function (img) {
+      var before = img.previousElementSibling, from = before && before.tagName === 'SOURCE' ? before : img, copy = new Image();
+      light.splice(light.indexOf(img), 1);
+      fetching += 1;
+      copy.onload = function () { from.srcset = copy.src; fetching -= 1; sharpen(); };
+      copy.onerror = function () { from.sizes = from.getAttribute('data-sharp'); fetching -= 1; }; /* an older phone that cannot read this kind of file */
+      copy.src = 'assets/img/sharp/' + img.currentSrc.split('/').pop().split('.')[0] + '.avif';
+    };
+    var clock = win.setInterval(sharpen, 300);
   }
 
   /* what the other files need */

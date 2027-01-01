@@ -69,3 +69,11 @@ test('no page offers a place or a photo in Ghana', () => {
   for (const file of [...pages, 'sitemap.xml', 'assets/js/places.js', 'assets/js/pages.js', 'assets/js/pictures.js']) assert.doesNotMatch(read(file), gone, file);
   assert.ok(window.OB.routes.every(r => r.land !== 'Ghana'));
 });
+
+test('every photo has its sharpest copy for phones, and the film has its moving picture', () => {
+  const box = {};
+  runInNewContext(read('assets/js/pictures.js'), { window: box });
+  for (const name of Object.keys(box.OB_PICS)) assert.ok(existsSync(new URL(`assets/img/sharp/${name}.avif`, root)), name);
+  const moving = read('index.html').match(/data-moving="([^"]+)"/);
+  assert.ok(moving && existsSync(new URL(moving[1], root)));
+});
