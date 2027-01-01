@@ -43,7 +43,7 @@ window.OB_PICS = {
   'hero-boti': ['Three hikers on a misty forest path near Boti Falls', '50% 40%']
 };
 
-/* Width and height of each photo. The site uses them to offer the right copies: 540, 720, 900 and 1200 wide,
+/* Width and height of each photo. The site uses them to offer the right copies: 540, 720, 900, 1200 and 1920 wide,
    each only when the photo itself is at least a tenth wider than that. */
 window.OB_SIZES = {
   'abidjan': [1080, 1185], 'accra-city': [1440, 658], 'ada-beach': [600, 1290], 'ada-gate': [1080, 1125], 'ada-river': [1440, 850], 'boti-trail': [1080, 1590],
@@ -66,7 +66,7 @@ window.OB_PIC = function (name, o) {
   o = o || {};
   var p = window.OB_PICS[name], s = window.OB_SIZES[name], w = s[0], r = s[0] / s[1], k = typeof o.spot === 'string' ? window.OB_SPOTS[o.spot] : o.spot;
   var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
-  var copies = [540, 720, 900, 1200].filter(function (n) { return n * 1.1 <= w; }).concat(w).map(function (n) { return 'assets/img/' + (n < w ? n + '/' : '') + name + '.webp ' + n + 'w'; }).join(', ');
+  var copies = [540, 720, 900, 1200, 1920].filter(function (n) { return n * 1.1 <= w; }).concat(w).map(function (n) { return 'assets/img/' + (n < w ? n + '/' : '') + name + '.webp ' + n + 'w'; }).join(', ');
   var wide = function (vw, shape) { return Math.round(vw * Math.max(1, r / (shape || r))); }; /* a wide photo in a tall place runs over both sides */
   /* Phones get a light copy first. motion.js puts the sharpest one (data-sharp) in its place when somebody looks at it. */
   var lean = function (v) { return v > 150 ? Math.min(76, Math.round(v * .34)) : Math.min(52, Math.round(v * .47)); };
