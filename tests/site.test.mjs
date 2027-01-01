@@ -42,3 +42,10 @@ test('every page has one main heading, a title and a description', () => {
     assert.match(html, /<meta name="description" content="[^"]+"/, page);
   }
 });
+
+test('every copy of every photo exists', () => {
+  const ctx = { window: {} };
+  runInNewContext(read('assets/js/pictures.js'), ctx);
+  for (const name of Object.keys(ctx.window.OB_SIZES))
+    for (const [file] of ctx.window.OB_PIC(name, { spot: 'hero' }).matchAll(/assets\/img\/[\w/-]+\.webp/g)) assert.ok(existsSync(new URL(file, root)), file);
+});

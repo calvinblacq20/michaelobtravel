@@ -1,5 +1,5 @@
 /* ==========================================================================
-   The photos, by file name (assets/img/NAME.jpg).
+   The photos, by file name (assets/img/NAME.webp; NAME.jpg is the original).
    'name': ['what it shows, read out to people who cannot see it', 'the part that stays in view: left% top%']
    To change a photo, replace the file and keep the name. Smaller copies are in img/540, img/900 and img/1200:
    the number is their width.
@@ -42,8 +42,8 @@ window.OB_PICS = {
   'hero-boti': ['Three hikers on a misty forest path near Boti Falls', '50% 40%']
 };
 
-/* Width and height of each photo. The site uses them to offer the right copies: 540 of every photo,
-   900 of those wider than 1000 and 1200 of those wider than 1500. */
+/* Width and height of each photo. The site uses them to offer the right copies: 540, 720, 900 and 1200 wide,
+   each only when the photo itself is at least a tenth wider than that. */
 window.OB_SIZES = {
   'abidjan': [1080, 1185], 'accra-city': [1440, 658], 'ada-beach': [600, 1290], 'ada-gate': [1080, 1125], 'ada-river': [1440, 850], 'boti-trail': [1080, 1590],
   'cape-door': [1038, 900], 'capetown-boulders': [1170, 1540], 'dubai-arch': [1440, 1400], 'dubai-dune': [1242, 2080], 'dubai-falcon': [720, 1280], 'dubai-frame': [1440, 845],
@@ -65,10 +65,12 @@ window.OB_PIC = function (name, o) {
   o = o || {};
   var p = window.OB_PICS[name], s = window.OB_SIZES[name], w = s[0], r = s[0] / s[1], k = typeof o.spot === 'string' ? window.OB_SPOTS[o.spot] : o.spot;
   var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
-  var copies = [540].concat(w > 1000 ? 900 : [], w > 1500 ? 1200 : [], w).map(function (n) { return 'assets/img/' + (n < w ? n + '/' : '') + name + '.jpg ' + n + 'w'; }).join(', ');
-  var wide = function (vw, shape) { return Math.round(vw * Math.max(1, r / (shape || r))) + 'vw'; }; /* a wide photo in a tall place runs over both sides */
-  var sizes = '(max-width:809px) ' + wide(k[0], k[1]) + ', ' + wide(k[2], k[3]), pos = o.pos || p[1];
-  if (o.source) { return '<source media="(max-width:809px)" srcset="' + copies + '" sizes="' + wide(k[0], k[1]) + '" width="' + w + '" height="' + s[1] + '">'; }
-  return '<img src="assets/img/' + name + '.jpg" srcset="' + copies + '" sizes="' + sizes + '" width="' + w + '" height="' + s[1] + '" alt="' + esc(o.alt === undefined ? p[0] : o.alt) + '"' +
+  var copies = [540, 720, 900, 1200].filter(function (n) { return n * 1.1 <= w; }).concat(w).map(function (n) { return 'assets/img/' + (n < w ? n + '/' : '') + name + '.webp ' + n + 'w'; }).join(', ');
+  var wide = function (vw, shape) { return Math.round(vw * Math.max(1, r / (shape || r))); }; /* a wide photo in a tall place runs over both sides */
+  /* Phones have three dots to a pixel and would fetch the largest copy every time. Two dots look the same, so they are told a smaller size. */
+  var lean = function (v) { return v > 150 ? Math.min(100, Math.round(v * .45)) : Math.min(68, Math.round(v * .62)); };
+  var sizes = '(max-width:809px) ' + lean(wide(k[0], k[1])) + 'vw, ' + wide(k[2], k[3]) + 'vw', pos = o.pos || p[1];
+  if (o.source) { return '<source media="(max-width:809px)" srcset="' + copies + '" sizes="' + lean(wide(k[0], k[1])) + 'vw" width="' + w + '" height="' + s[1] + '">'; }
+  return '<img src="assets/img/' + name + '.webp" srcset="' + copies + '" sizes="' + sizes + '" width="' + w + '" height="' + s[1] + '" alt="' + esc(o.alt === undefined ? p[0] : o.alt) + '"' +
     (o.cls ? ' class="' + o.cls + '"' : '') + ' style="' + (o.css || 'object-position:' + pos) + '"' + (o.eager ? '' : ' loading="lazy"') + ' decoding="async"' + (o.more || '') + '>';
 };
