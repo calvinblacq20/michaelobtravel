@@ -5,7 +5,7 @@
    ========================================================================== */
 (() => {
   'use strict';
-  const d = document, OB = window.OB, M = window.OBM, plain = OB.plain, { routeTo, isStay } = OB;
+  const d = document, OB = window.OB, M = window.OBM, plain = OB.plain, { routeTo } = OB;
   const $ = (s, c = d) => c.querySelector(s), $$ = (s, c = d) => [...c.querySelectorAll(s)];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const face = el => el.face || el; /* what a list or a date looks like on the page */
@@ -16,9 +16,6 @@
   const quick = $('form[data-quick]');
   if (quick) {
     const E = quick.elements;
-    let own = false;
-    E.kind.addEventListener('change', () => { own = true; });
-    E.goal.addEventListener('change', () => { if (own || !E.goal.value) return; E.kind.value = isStay(E.goal.value) ? 'hotel' : 'flight'; M.refresh(); });
     quick.addEventListener('submit', e => {
       e.preventDefault();
       const q = new URLSearchParams({ for: E.kind.value });
@@ -46,11 +43,11 @@
   /* Flight, hotel or both: only the questions that matter are shown */
   const paint = () => parts.forEach(p => { p.hidden = p.disabled = !has(p.dataset.part); });
   /* Both in one go: the hotel takes over the city and the dates of the flight, until you write something else there */
-  const PAIRS = [['goal', 'city'], ['from', 'in'], ['to', 'out']], byRoad = s => isStay(s) && !routeTo(s);
+  const PAIRS = [['goal', 'city'], ['from', 'in'], ['to', 'out']];
   const mirror = () => {
     if (kind() !== 'both') return;
     PAIRS.forEach(([x, y]) => {
-      if (E[y].value && E[y].dataset.own) { if (!E[x].value && !byRoad(E[y].value)) E[x].value = E[y].value; } else E[y].value = E[x].value;
+      if (E[y].value && E[y].dataset.own) { if (!E[x].value) E[x].value = E[y].value; } else E[y].value = E[x].value;
     });
     M.fit(f); M.refresh();
   };
@@ -67,9 +64,9 @@
 
   /* What the page before already knows */
   const to = (q.get('to') || '').slice(0, 60), want = q.get('for');
-  const first = ['flight', 'hotel', 'both'].includes(want) ? want : byRoad(to) ? 'hotel' : '';
+  const first = ['flight', 'hotel', 'both'].includes(want) ? want : '';
   if (first) $(`[name="kind"][value="${first}"]`, f).checked = true;
-  if (to) { E.city.value = to; if (byRoad(to) && first !== 'flight') E.city.dataset.own = '1'; else E.goal.value = to; }
+  if (to) E.city.value = E.goal.value = to;
   [['from', 'from', 'in'], ['back', 'to', 'out']].forEach(([k, x, y]) => {
     const v = q.get(k) || '';
     if (/^\d{4}-\d\d-\d\d$/.test(v) && v >= today) { E[x].value = v; E[y].value = v; }

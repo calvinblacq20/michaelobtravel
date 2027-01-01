@@ -63,3 +63,9 @@ test('every page shows the email address and the opening hours', () => {
     assert.ok(html.includes('Monday to Sunday, 8am&nbsp;to&nbsp;6pm'), page);
   }
 });
+
+test('no page offers a place or a photo in Ghana', () => {
+  const gone = /Keta|Kakum|Cape Coast|Mount Gemi|Amedzofe|Shai Hills|Boti Falls|Akosombo|Koforidua|\bAda\b|(?:keta|kakum|gemi|hills|boti|safari|ada|accra)-[a-z]+\.(?:webp|jpg)|hero-(?:gate|gemi|hills|boti)/;
+  for (const file of [...pages, 'sitemap.xml', 'assets/js/places.js', 'assets/js/pages.js', 'assets/js/pictures.js']) assert.doesNotMatch(read(file), gone, file);
+  assert.ok(window.OB.routes.every(r => r.land !== 'Ghana'));
+});
