@@ -890,6 +890,31 @@
     win.addEventListener('load', begin);
   }
 
+  /* Phones show a light copy first. The sharpest copy of what is on screen follows, one at a time, and lets the film go first. */
+  if (phone && win.IntersectionObserver) {
+    var queue = [], fetching = false, reelFilm = $('.reel__film video');
+    var sharpen = function () {
+      if (fetching || !queue.length) { return; }
+      if (doc.readyState !== 'complete' || (reelFilm && reelFilm.src && !reelFilm.paused && reelFilm.readyState < 3)) { win.setTimeout(sharpen, 500); return; }
+      var img = queue.shift(), before = img.previousElementSibling, from = before && before.tagName === 'SOURCE' ? before : img, copy = new Image();
+      var next = function () { fetching = false; sharpen(); };
+      fetching = true;
+      looked.unobserve(img);
+      copy.onload = function () { from.sizes = from.getAttribute('data-sharp'); next(); };
+      copy.onerror = next; /* the light copy stays */
+      copy.sizes = from.getAttribute('data-sharp');
+      copy.srcset = from.srcset;
+    };
+    var looked = new IntersectionObserver(function (list) {
+      list.forEach(function (x) {
+        queue = queue.filter(function (i) { return i !== x.target; });
+        if (x.isIntersecting) { queue.push(x.target); }
+      });
+      sharpen();
+    }, { rootMargin: '200px 0px' });
+    $$('img[data-sharp]').forEach(function (img) { looked.observe(img); });
+  }
+
   /* what the other files need */
   win.OBM.refresh = function () { fields.forEach(function (f) { f.show(); }); };
   win.OBM.fit = fit;
