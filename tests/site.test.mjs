@@ -1,0 +1,44 @@
+// Run with: node --test tests/*.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+
+const root = new URL('../', import.meta.url), read = p => readFileSync(new URL(p, root), 'utf8');
+const pages = readdirSync(root).filter(f => f.endsWith('.html'));
+const window = {};
+runInNewContext(read('assets/js/places.js'), { window });
+const { places, contact } = window.OB;
+
+test('every local file a page points at exists', () => {
+  for (const page of pages) {
+    const html = read(page);
+    const found = [...html.matchAll(/\b(?:href|src|poster|data-src)="([^"]+)"/g)].map(m => m[1])
+      .concat([...html.matchAll(/\b(?:srcset|data-srcset)="([^"]+)"/g)].flatMap(m => m[1].split(',').map(x => x.trim().split(/\s+/)[0])));
+    for (const ref of found) {
+      if (/^(https?:|tel:|mailto:|data:|#)/.test(ref)) continue;
+      const file = ref.replace(/&amp;/g, '&').split(/[?#]/)[0];
+      assert.ok(!file || existsSync(new URL(file, root)), `${page} points at ${ref}`);
+    }
+  }
+});
+
+test('every link to a place names a real place', () => {
+  const ids = new Set(places.map(p => p.id));
+  for (const file of [...pages, 'sitemap.xml'])
+    for (const [, id] of read(file).matchAll(/place\.html\?to=([\w-]+)/g)) assert.ok(ids.has(id), `${file} links to ${id}`);
+});
+
+test('every WhatsApp link uses the one number', () => {
+  for (const page of pages)
+    for (const [, n] of read(page).matchAll(/wa\.me\/(\d+)/g)) assert.equal(n, contact.whatsapp, page);
+});
+
+test('every page has one main heading, a title and a description', () => {
+  for (const page of pages) {
+    const html = read(page);
+    if (page !== 'place.html') assert.equal((html.match(/<h1\b/g) || []).length, 1, page);
+    assert.match(html, /<title>[^<]+<\/title>/, page);
+    assert.match(html, /<meta name="description" content="[^"]+"/, page);
+  }
+});

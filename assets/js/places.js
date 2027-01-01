@@ -126,11 +126,11 @@ window.OB = {
       id: 'ada', name: 'Ada', city: 'Ada', where: 'ghana', area: 'Greater Accra',
       time: '2 hours by road',
       cover: 'ada-river', line: 'Palm trees and river islands where the Volta meets the sea.',
-      banner: 'hero-gate', bannerPos: '50% 80%', bannerPhone: 'ada-gate@50% 80%@50% 21%',
+      banner: 'ada-river', bannerPos: '50% 70%', bannerPhone: 'ada-river@74% 90%@74% 90%',
       intro: 'Where the Volta River meets the sea.',
       headline: 'Palm Trees, Boats And A Quiet River',
       about: 'Ada lies about two hours east of Accra, where the Volta River runs into the sea. There are resorts on the water, islands to visit by boat and long beaches.',
-      shots: ['ada-river', 'ada-gate'], wide: 'resort',
+      shots: ['ada-gate', 'ada-beach'], wide: 'resort',
       slides: ['safari-gate', 'ada-river', 'resort'],
       doing: ['Take a boat out on the river', 'Walk the beach where river and sea meet', 'Visit the islands', 'See the Safari Eco Park', 'Ride a jet ski', 'Do nothing at all under a palm tree'],
       boxes: [

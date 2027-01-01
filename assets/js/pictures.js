@@ -52,3 +52,23 @@ window.OB_SIZES = {
   'hero-joburg': [1920, 1359], 'hills-wide': [1920, 1739], 'johannesburg': [1170, 828], 'kakum-bridge': [923, 840], 'kakum-sign': [1440, 985], 'keta-hut': [1440, 830],
   'keta-night': [1920, 1440], 'resort': [1440, 1110], 'safari-gate': [1440, 1030], 'shai-hills': [1440, 1920], 'volta-gemi': [1440, 1920]
 };
+
+/* Where a photo stands: its width in % of the screen and its shape (width : height), first on phones, then on computers */
+window.OB_SPOTS = {
+  hero: [100, 0.48, 100, 1.5], banner: [100, 1.1, 100, 2.3], band: [100, 1.3, 100, 1.4], card: [87, 1.24, 31, 1.09], big: [87, 1.41, 45, 1.17],
+  tripA: [87, 1.57, 44, 1.58], tripB: [87, 1.57, 32, 0.93], tripC: [87, 1.57, 45, 1.71], duoA: [87, 1.22, 44, 0.97], duoB: [87, 1.22, 41, 2.56]
+};
+
+/* The HTML of one photo, with the smaller copies, so that no phone loads more than it needs.
+   o.spot: one of the spots above, or four numbers like them; o.pos, o.alt, o.cls, o.eager, o.more: anything else for the tag */
+window.OB_PIC = function (name, o) {
+  o = o || {};
+  var p = window.OB_PICS[name], s = window.OB_SIZES[name], w = s[0], r = s[0] / s[1], k = typeof o.spot === 'string' ? window.OB_SPOTS[o.spot] : o.spot;
+  var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
+  var copies = [540].concat(w > 1000 ? 900 : [], w > 1500 ? 1200 : [], w).map(function (n) { return 'assets/img/' + (n < w ? n + '/' : '') + name + '.jpg ' + n + 'w'; }).join(', ');
+  var wide = function (vw, shape) { return Math.round(vw * Math.max(1, r / (shape || r))) + 'vw'; }; /* a wide photo in a tall place runs over both sides */
+  var sizes = '(max-width:809px) ' + wide(k[0], k[1]) + ', ' + wide(k[2], k[3]), pos = o.pos || p[1];
+  if (o.source) { return '<source media="(max-width:809px)" srcset="' + copies + '" sizes="' + wide(k[0], k[1]) + '" width="' + w + '" height="' + s[1] + '">'; }
+  return '<img src="assets/img/' + name + '.jpg" srcset="' + copies + '" sizes="' + sizes + '" width="' + w + '" height="' + s[1] + '" alt="' + esc(o.alt === undefined ? p[0] : o.alt) + '"' +
+    (o.cls ? ' class="' + o.cls + '"' : '') + ' style="' + (o.css || 'object-position:' + pos) + '"' + (o.eager ? '' : ' loading="lazy"') + ' decoding="async"' + (o.more || '') + '>';
+};
