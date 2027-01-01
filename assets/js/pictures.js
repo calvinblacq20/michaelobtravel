@@ -1,26 +1,25 @@
 /* ==========================================================================
-   The photos, by file name (assets/img/NAME.webp; NAME.jpg is the original).
+   The photos, by file name (assets/img/NAME.webp; NAME.jpg is the same in an older format).
    'name': ['what it shows, read out to people who cannot see it', 'the part that stays in view: left% top%']
-   To change a photo, replace the file and keep the name. Smaller copies are in img/540, img/900 and img/1200:
+   To change a photo, replace the file and keep the name. Smaller copies are in img/540, 720, 900, 1200 and 1920, and the sharp one for phones in img/sharp:
    the number is their width.
    ========================================================================== */
 window.OB_PICS = {
-  'hero-group': ['A group of travellers at the Museum of the Future in Dubai', '50% 36%'],
-  'dubai-group': ['A group of travellers at the Museum of the Future in Dubai', '50% 0%'],
-  'dubai-museum': ['The silver ring of the Museum of the Future in Dubai', '46% 50%'],
+  'dubai-skyline': ['The towers of Dubai Marina seen from the sea in the evening sun', '50% 50%'],
+  'burj-al-arab': ['The Burj Al Arab hotel on its island in Dubai, seen from the air', '50% 50%'],
+  'dubai-future': ['The Museum of the Future in Dubai, covered in Arabic writing', '60% 50%'],
+  'marina-sunset': ['A boat sails past the towers of Dubai Marina at sunset', '60% 60%'],
+  'frame-park': ['The golden Dubai Frame above a park, with the city behind it', '50% 70%'],
+  'dubai-jeep': ['A 4x4 on the sand dunes outside Dubai at sunset', '50% 75%'],
+  'dubai-desert': ['Two cars drive over the red dunes outside Dubai', '50% 60%'],
+  'dubai-quad': ['Somebody rides a quad bike across wide sand dunes', '50% 55%'],
+  'joburg-tower': ['The Hillbrow Tower above the buildings of Johannesburg', '58% 40%'],
+  'joburg-skyline': ['The skyline of Johannesburg in golden evening light', '50% 50%'],
+  'boulders-beach': ['Penguins on the sand between the rocks of Boulders Beach, near Cape Town', '60% 60%'],
+  'abidjan-taxi': ['A red taxi drives through a street in Abidjan', '66% 60%'],
+  'plane-wing': ['The wing of a plane above the clouds at sunrise', '70% 50%'],
+  'hotel-pool': ['A hotel pool between tall palm trees', '50% 50%'],
   'dubai-downtown': ['The Burj Khalifa above the towers of Downtown Dubai', '50% 0%'],
-  'dubai-arch': ['The golden arch over Old Baladiya Street in Dubai at night', '50% 42%'],
-  'dubai-frame': ['Gold letters on the wall of the Dubai Frame', '34% 62%'],
-  'dubai-marina': ['Towers and palm trees at Dubai Marina', '44% 60%'],
-  'dubai-falcon': ['A traveller with a falcon on the arm in Dubai', '50% 42%'],
-  'hero-dune': ['Two travellers in desert scarves beside a white jeep on the dunes', '56% 36%'],
-  'dubai-dune': ['Two travellers in desert scarves beside a white jeep on the dunes', '50% 0%'],
-  'johannesburg': ['The tall Mandela statue on Nelson Mandela Square in Johannesburg', '58% 34%'],
-  'hero-joburg': ['The tall Mandela statue on Nelson Mandela Square in Johannesburg', '50% 24%'],
-  'capetown-boulders': ['A visitor and the shadow of a penguin at Boulders, near Cape Town', '50% 45%'],
-  'abidjan': ['A highway beside the lagoon in Abidjan', '50% 34%'],
-  'hero-abidjan': ['A highway beside the lagoon in Abidjan', '50% 40%'],
-  'resort': ['The tall wooden entrance of a resort, covered in green plants', '62% 60%'],
   'london': ['Big Ben and the Houses of Parliament beside the Thames in London', '76% 50%'],
   'paris': ['The Eiffel Tower above the Seine in Paris at sunset', '66% 50%'],
   'istanbul': ['The Ortaköy Mosque beside the Bosphorus Bridge in Istanbul', '58% 60%'],
@@ -36,11 +35,11 @@ window.OB_PICS = {
 /* Width and height of each photo. The site uses them to offer the right copies: 540, 720, 900, 1200 and 1920 wide,
    each only when the photo itself is at least a tenth wider than that. */
 window.OB_SIZES = {
-  'abidjan': [1080, 1185], 'capetown-boulders': [1170, 1540], 'dubai-arch': [1440, 1400], 'dubai-downtown': [3840, 2880], 'dubai-dune': [1242, 2080], 'dubai-falcon': [720, 1280],
-  'dubai-frame': [1440, 845], 'dubai-group': [1296, 1918], 'dubai-marina': [960, 530], 'dubai-museum': [1440, 880], 'hero-abidjan': [1920, 1440], 'hero-dune': [1920, 1440],
-  'hero-group': [1920, 1739], 'hero-joburg': [1920, 1359], 'johannesburg': [1170, 828], 'resort': [1440, 1110],
-  'london': [1920, 1280], 'paris': [1920, 1277], 'istanbul': [1920, 1277], 'berlin': [1920, 1281], 'kenya': [1920, 1280],
-  'ethiopia': [1920, 1280], 'china': [1920, 1280], 'victoria-falls': [1920, 1280], 'cape-town': [1920, 1080], 'hotel-room': [1920, 1280]
+  'dubai-skyline': [3840, 2560], 'burj-al-arab': [3840, 5760], 'dubai-future': [3840, 2421], 'marina-sunset': [3840, 2560], 'frame-park': [3840, 3501],
+  'dubai-jeep': [3840, 5760], 'dubai-desert': [3840, 2565], 'dubai-quad': [3840, 4852], 'joburg-tower': [3840, 2560], 'joburg-skyline': [3840, 2325],
+  'boulders-beach': [3840, 2560], 'abidjan-taxi': [3840, 2560], 'plane-wing': [3840, 2560], 'hotel-pool': [3840, 2560], 'dubai-downtown': [3840, 2880],
+  'london': [3840, 2560], 'paris': [3840, 2553], 'istanbul': [3840, 2553], 'berlin': [3840, 2561], 'kenya': [3840, 2560],
+  'ethiopia': [3840, 2560], 'china': [3840, 2560], 'victoria-falls': [3840, 2560], 'cape-town': [3840, 2160], 'hotel-room': [3840, 2560]
 };
 
 /* Where a photo stands: its width in % of the screen and its shape (width : height), first on phones, then on computers */

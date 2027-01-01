@@ -1206,21 +1206,20 @@ html:not(.js) .list__sift, html:not(.js) [data-ask], html:not(.js) [data-quick] 
 /* ------------------------------------------------- while a photo loads
    its place has the main colour of the photo */
 img[src$=".webp"] { background-color: #e9e0d8; }
-img[src$="/abidjan.webp"] { background-color: #777875; }
-img[src$="/capetown-boulders.webp"] { background-color: #8d8a84; }
-img[src$="/dubai-arch.webp"] { background-color: #5a4b3b; }
-img[src$="/dubai-dune.webp"] { background-color: #7c7986; }
-img[src$="/dubai-falcon.webp"] { background-color: #77818b; }
-img[src$="/dubai-frame.webp"] { background-color: #8e8979; }
-img[src$="/dubai-group.webp"] { background-color: #5f5f60; }
-img[src$="/dubai-marina.webp"] { background-color: #7c888d; }
-img[src$="/dubai-museum.webp"] { background-color: #646d73; }
-img[src$="/hero-abidjan.webp"] { background-color: #898981; }
-img[src$="/hero-dune.webp"] { background-color: #897c7f; }
-img[src$="/hero-group.webp"] { background-color: #626769; }
-img[src$="/hero-joburg.webp"] { background-color: #918475; }
-img[src$="/johannesburg.webp"] { background-color: #918475; }
-img[src$="/resort.webp"] { background-color: #605f58; }
+img[src$="/dubai-skyline.webp"] { background-color: #6b6560; }
+img[src$="/burj-al-arab.webp"] { background-color: #346378; }
+img[src$="/dubai-future.webp"] { background-color: #6b7274; }
+img[src$="/marina-sunset.webp"] { background-color: #705f4a; }
+img[src$="/frame-park.webp"] { background-color: #757f7c; }
+img[src$="/dubai-jeep.webp"] { background-color: #bf9d91; }
+img[src$="/dubai-desert.webp"] { background-color: #9b7666; }
+img[src$="/dubai-quad.webp"] { background-color: #b6855c; }
+img[src$="/joburg-tower.webp"] { background-color: #94959b; }
+img[src$="/joburg-skyline.webp"] { background-color: #75604c; }
+img[src$="/boulders-beach.webp"] { background-color: #868e8b; }
+img[src$="/abidjan-taxi.webp"] { background-color: #645462; }
+img[src$="/plane-wing.webp"] { background-color: #afb1c2; }
+img[src$="/hotel-pool.webp"] { background-color: #8e9d99; }
 img[src$="/dubai-downtown.webp"] { background-color: #b8b0aa; }
 img[src$="/london.webp"] { background-color: #9ca0a1; }
 img[src$="/paris.webp"] { background-color: #827b8c; }
