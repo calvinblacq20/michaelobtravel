@@ -14,6 +14,7 @@
 
   function $(s, c) { return (c || doc).querySelector(s); }
   function $$(s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); }
+  function holder(img) { var p = img.parentElement; return p.classList.contains('pic') ? p.parentElement : p; } /* .pic only wraps the copies of a photo */
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function mix(a, b, t) { return a + (b - a) * t; }
 
@@ -241,7 +242,7 @@
       if (r.bottom < -300 || r.top > win.innerHeight + 300) { cur = null; }
       if (frame) {
         p = clamp(-r.top / r.height, 0, 1);
-        to = el.parentElement.clientHeight * .146 * (1 - 2 * p);
+        to = holder(el).clientHeight * .146 * (1 - 2 * p);
       } else {
         p = clamp((win.innerHeight / 2 - r.top) / r.height, 0, 1);
         to = mix(+v[1], +v[2], p) * (win.innerWidth < 1200 ? .4 : 1);
@@ -255,7 +256,7 @@
   /* on phones the big photos drift inside their frames all the way up the screen instead */
   if (phone && win.IntersectionObserver) {
     var afloat = [], drifts = $$('.rooms__frame img, .band__img, .trip__in img, .step__pic img, .duo__a img, .duo__b img, .row__pic img, .foot__pic img').map(function (img) {
-      var box = img.parentElement;
+      var box = holder(img);
       return { img: img, box: box, tall: img.offsetHeight > box.clientHeight * 1.2, cur: null };
     });
     var near = new IntersectionObserver(function (list) { /* only the ones on screen are worth the work */
@@ -857,9 +858,14 @@
       img.src = t.currentSrc || t.src; /* the small one shows at once, the 4K file replaces it */
       img.width = a.getAttribute('data-w'); img.height = a.getAttribute('data-h');
       img.alt = t.alt;
-      var big = new Image(), mine = at, sizes = (t.getAttribute('srcset') || '').split(',');
-      big.onload = function () { if (mine === at && box.classList.contains('is-open')) { img.src = big.src; } };
-      big.src = sizes[sizes.length - 1].trim().split(' ')[0] || a.href; /* the last one listed is the 4K file */
+      var mine = at, show = function (file, next) {
+        var big = new Image();
+        big.onload = function () { if (mine === at && box.classList.contains('is-open')) { img.src = big.src; if (next) { next(); } } };
+        big.onerror = next || null;
+        big.src = file;
+      };
+      var full = function () { show(t.getAttribute('src') || a.href); }; /* this one is always the 4K file */
+      if (phone) { show('assets/img/phone/' + t.src.split('/').pop().split('.')[0] + '.avif', full); } else { full(); } /* phones: a clear copy until then */
       cap.textContent = $('span', a).textContent;
       var c = doc.createElement('span'); c.textContent = (at + 1) + ' / ' + shots.length; cap.appendChild(c);
       if (!box.classList.contains('is-open')) {
@@ -895,6 +901,9 @@
     });
   }
 
+  /* How wide a photo is on phones, in % of the screen: the first number of data-sharp */
+  function across(img) { return parseInt(img.getAttribute('data-sharp').split(') ')[1], 10); }
+
   /* Right after the first photo, every other photo starts to load, a few at a time and the nearest one first,
      so that it is there before somebody scrolls to it. */
   var photosLeft = 1, first = $('.hero__slides img, .banner img'), begun = false, begin = function () {
@@ -913,7 +922,7 @@
         });
         return;
       }
-      while (busy < 6 && rest.length) { load(rest.reduce(function (a, b) { return far(b) < far(a) ? b : a; })); }
+      while (busy < 3 && rest.length) { load(rest.reduce(function (a, b) { return far(b) < far(a) ? b : a; })); }
     }
     function load(img) {
       function done() { img.removeEventListener('load', done); img.removeEventListener('error', done); busy -= 1; more(); }
@@ -927,10 +936,10 @@
   if (!first || first.complete) { begin(); } else { first.addEventListener('load', begin); first.addEventListener('error', begin); }
   win.addEventListener('load', begin);
 
-  /* Phones show a light copy first. The sharpest copy (img/sharp) takes its place, the nearest photo first,
+  /* Phones show a light copy first, which is clear already. The sharpest copy (img/sharp) takes its place, the nearest photo first,
      when every photo of the page and the moving film are there: on a slow line they would hold each other up. */
   if (phone) {
-    var light = $$('img[data-sharp]'), fetching = 0;
+    var light = $$('img[data-sharp]').filter(function (img) { return across(img) > 45; }), fetching = 0;
     var away = function (img) {
       var r = img.getBoundingClientRect(), w = win.innerWidth, h = win.innerHeight;
       return Math.max(0, r.top - h, -r.bottom) + Math.max(0, r.left - w, -r.right);
@@ -944,11 +953,14 @@
       if (!light.length) { win.clearInterval(clock); }
     };
     var swap = function (img) {
-      var before = img.previousElementSibling, from = before && before.tagName === 'SOURCE' ? before : img, copy = new Image();
+      var from = img.parentNode.tagName === 'PICTURE' ? $$('source', img.parentNode) : [], copy = new Image();
       light.splice(light.indexOf(img), 1);
       fetching += 1;
-      copy.onload = function () { from.srcset = copy.src; fetching -= 1; sharpen(); };
-      copy.onerror = function () { from.sizes = from.getAttribute('data-sharp'); fetching -= 1; }; /* an older phone that cannot read this kind of file */
+      copy.onload = function () { (from.length ? from : [img]).forEach(function (x) { x.srcset = copy.src; }); fetching -= 1; sharpen(); };
+      copy.onerror = function () { /* an older phone that cannot read this kind of file */
+        from.concat(img).forEach(function (x) { if (x.hasAttribute('data-sharp')) { x.sizes = x.getAttribute('data-sharp'); } });
+        fetching -= 1;
+      };
       copy.src = 'assets/img/sharp/' + img.currentSrc.split('/').pop().split('.')[0] + '.avif';
     };
     var clock = win.setInterval(sharpen, 300);

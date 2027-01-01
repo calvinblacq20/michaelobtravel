@@ -1,8 +1,8 @@
 /* ==========================================================================
    The photos, by file name (assets/img/NAME.webp; NAME.jpg is the same in an older format).
    'name': ['what it shows, read out to people who cannot see it', 'the part that stays in view: left% top%']
-   To change a photo, replace the file and keep the name. Smaller copies are in img/540, 720, 900, 1200 and 1920, and the sharp one for phones in img/sharp:
-   the number is their width.
+   To change a photo, replace the file and keep the name. Smaller copies are in img/540, 720, 900, 1200 and 1920: the number is their width.
+   Phones have two copies of their own: a light one that is clear already (img/phone, 1200 wide, upright photos 1080) and the sharpest one (img/sharp).
    ========================================================================== */
 window.OB_PICS = {
   'dubai-skyline': ['The towers of Dubai Marina seen from the sea in the evening sun', '50% 50%'],
@@ -42,6 +42,10 @@ window.OB_SIZES = {
   'ethiopia': [3840, 2560], 'china': [3840, 2560], 'victoria-falls': [3840, 2560], 'cape-town': [3840, 2160], 'hotel-room': [3840, 2560]
 };
 
+/* Wide photos that open a page also have an upright cut for phones, 3:4, in img/phone and img/sharp: NAME-tall.avif.
+   It is cut at the part that stays in view on phones, so the page looks the same, only clearer. */
+window.OB_TALL = ['london', 'dubai-downtown', 'joburg-tower', 'abidjan-taxi'];
+
 /* Where a photo stands: its width in % of the screen and its shape (width : height), first on phones, then on computers */
 window.OB_SPOTS = {
   hero: [100, 0.48, 100, 1.5], banner: [100, 1.1, 100, 2.3], band: [100, 1.3, 100, 1.4], card: [87, 1.24, 31, 1.09], big: [87, 1.41, 45, 1.17],
@@ -56,11 +60,13 @@ window.OB_PIC = function (name, o) {
   var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
   var copies = [540, 720, 900, 1200, 1920].filter(function (n) { return n * 1.1 <= w; }).concat(w).map(function (n) { return 'assets/img/' + (n < w ? n + '/' : '') + name + '.webp ' + n + 'w'; }).join(', ');
   var wide = function (vw, shape) { return Math.round(vw * Math.max(1, r / (shape || r))); }; /* a wide photo in a tall place runs over both sides */
-  /* Phones get a lighter copy first, which already looks clear. motion.js puts the sharpest one (data-sharp) in its place when somebody looks at it. */
+  /* Phones that cannot read AVIF get a lighter WebP copy first. motion.js puts a sharper one (data-sharp) in its place when somebody looks at it. */
   var lean = function (v) { return v > 130 ? 61 : Math.min(41, Math.round(v * .63)); };
   var full = wide(k[0], k[1]), desk = 'vw, ' + wide(k[2], k[3]) + 'vw"';
   var sizes = 'sizes="(max-width:809px) ' + lean(full) + desk + ' data-sharp="(max-width:809px) ' + full + desk, pos = o.pos || p[1];
-  if (o.source) { return '<source media="(max-width:809px)" srcset="' + copies + '" sizes="' + lean(full) + 'vw" data-sharp="' + full + 'vw" width="' + w + '" height="' + s[1] + '">'; }
-  return '<img src="assets/img/' + name + '.webp" srcset="' + copies + '" ' + sizes + ' width="' + w + '" height="' + s[1] + '" alt="' + esc(o.alt === undefined ? p[0] : o.alt) + '"' +
+  var avif = function (file, upTo) { return '<source type="image/avif" media="(max-width:' + upTo + 'px)" srcset="assets/img/phone/' + file + '.avif" width="' + w + '" height="' + s[1] + '">'; };
+  if (o.source) { return (window.OB_TALL.indexOf(name) < 0 ? '' : avif(name + '-tall', 480)) + avif(name, 809) + '<source media="(max-width:809px)" srcset="' + copies + '" sizes="' + lean(full) + 'vw" data-sharp="' + full + 'vw" width="' + w + '" height="' + s[1] + '">'; }
+  var shot = '<img src="assets/img/' + name + '.webp" srcset="' + copies + '" ' + sizes + ' width="' + w + '" height="' + s[1] + '" alt="' + esc(o.alt === undefined ? p[0] : o.alt) + '"' +
     (o.cls ? ' class="' + o.cls + '"' : '') + ' style="' + (o.css || 'object-position:' + pos) + '"' + (o.eager ? '' : ' loading="lazy"') + ' decoding="async"' + (o.more || '') + '>';
+  return o.eager || full <= 62 ? shot : '<picture class="pic">' + avif(name, 809) + shot + '</picture>'; /* in small places the WebP copy has a dot for every dot of the screen */
 };
