@@ -18,10 +18,23 @@
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="icon" type="image/png" sizes="180x180" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
-<link rel="preload" href="assets/fonts/jomolhari-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/anek-bangla-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>@view-transition{navigation:auto}</style>
-<link rel="stylesheet" href="assets/css/style.css?v=19">
+<script>
+/* Phones: the opening photo of the place starts to load right away, and its soft preview shows until the page is written.
+   The names are those of bannerPhone in places.js, each with the part that stays in view: % from the left. */
+(function (all) {
+  if (!matchMedia('(max-width:809px)').matches) { return; }
+  var photo = all[(/[?&]to=([\w-]+)/.exec(location.search) || [])[1]] || all.dubai, l = document.createElement('link'), css = document.documentElement.style;
+  css.setProperty('--first', 'var(--p-' + photo[0] + ')');
+  css.setProperty('--first-at', photo[1] + '% 0');
+  l.rel = 'preload'; l.as = 'image'; l.type = 'image/avif'; l.fetchPriority = 'high';
+  l.href = 'assets/img/phone/' + photo[0] + (matchMedia('(max-width:480px)').matches ? '-tall' : '') + '.avif';
+  document.head.appendChild(l);
+}({ dubai: ['dubai-downtown', 50], 'south-africa': ['joburg-tower', 58], abidjan: ['abidjan-taxi', 66] }));
+</script>
+<link rel="stylesheet" href="assets/css/style.css?v=20">
+<link rel="preload" href="assets/fonts/jomolhari-400.woff2" as="font" type="font/woff2" crossorigin media="(min-width:810px)">
+<link rel="preload" href="assets/fonts/anek-bangla-var.woff2" as="font" type="font/woff2" crossorigin media="(min-width:810px)">
 <script>document.documentElement.className='js';setTimeout(function(){if(!window.OBM)document.documentElement.className=''},5000)</script>
 </head>
 <body>
@@ -69,11 +82,14 @@
 <main id="main" data-place-page>
 <noscript><section class="intro"><div class="intro__in"><h1 class="h2">Places</h1><p>This page needs JavaScript. Call or WhatsApp 055 143 4224. Tell me where you would like to go.</p></div></section></noscript>
 </main>
+<script src="assets/js/places.js?v=20"></script>
+<script src="assets/js/pictures.js?v=20"></script>
+<script src="assets/js/pages.js?v=20"></script>
 
 <footer>
   <section class="foot__top" aria-label="Contact">
     <div class="foot__pic frame" data-in="o 100 40 .2">
-      <picture class="pic"><source type="image/avif" media="(max-width:809px)" srcset="assets/img/phone/cape-town.avif" width="3840" height="2160"><img src="assets/img/cape-town.webp" srcset="assets/img/540/cape-town.webp 540w, assets/img/720/cape-town.webp 720w, assets/img/900/cape-town.webp 900w, assets/img/1200/cape-town.webp 1200w, assets/img/1920/cape-town.webp 1920w, assets/img/cape-town.webp 3840w" sizes="(max-width:809px) 61vw, 65vw" data-sharp="(max-width:809px) 135vw, 65vw" width="3840" height="2160" alt="" class="fill" style="object-position:50% 50%" loading="lazy" decoding="async"></picture>
+      <picture class="pic"><source type="image/avif" media="(max-width:809px)" srcset="assets/img/phone/cape-town.avif" width="3840" height="2160"><img src="assets/img/cape-town.webp" srcset="assets/img/540/cape-town.webp 540w, assets/img/720/cape-town.webp 720w, assets/img/900/cape-town.webp 900w, assets/img/1200/cape-town.webp 1200w, assets/img/1920/cape-town.webp 1920w, assets/img/cape-town.webp 3840w" sizes="(max-width:809px) 61vw, 65vw" data-sharp="(max-width:809px) 135vw, 65vw" width="3840" height="2160" alt="" class="fill" style="--at:50% 50%" loading="lazy" decoding="async"></picture>
       <h2 class="h2">Talk To Me</h2>
     </div>
     <div class="foot__rows">
@@ -120,10 +136,7 @@
   </div>
 </footer>
 
-<script src="assets/js/places.js?v=19"></script>
-<script src="assets/js/pictures.js?v=19"></script>
-<script src="assets/js/pages.js?v=19"></script>
-<script src="assets/js/motion.js?v=19"></script>
-<script src="assets/js/enquiry.js?v=19"></script>
+<script src="assets/js/motion.js?v=20"></script>
+<script src="assets/js/enquiry.js?v=20"></script>
 </body>
 </html>
