@@ -61,7 +61,7 @@ window.OB = {
     {
       id: 'dubai', name: 'Dubai', city: 'Dubai', where: 'abroad', area: 'United Arab Emirates',
       fly: 'Emirates, direct', time: '7 h 50 min',
-      cover: 'dubai-arch', line: 'Tall towers, old markets and the desert, one direct flight away.',
+      cover: 'dubai-downtown', line: 'Tall towers, old markets and the desert, one direct flight away.',
       banner: 'hero-dune', bannerPos: '50% 34%', bannerPhone: 'dubai-arch@50% 40%',
       intro: 'The city and the desert in one holiday.',
       headline: 'From The Old Streets To The Dunes',

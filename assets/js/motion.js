@@ -895,7 +895,7 @@
     var queue = [], fetching = false, reelFilm = $('.reel__film video');
     var sharpen = function () {
       if (fetching || !queue.length) { return; }
-      if (doc.readyState !== 'complete' || (reelFilm && reelFilm.src && !reelFilm.paused && reelFilm.readyState < 3)) { win.setTimeout(sharpen, 500); return; }
+      if (!queue[0].complete || (reelFilm && reelFilm.src && !reelFilm.paused && reelFilm.readyState < 3)) { win.setTimeout(sharpen, 500); return; }
       var img = queue.shift(), before = img.previousElementSibling, from = before && before.tagName === 'SOURCE' ? before : img, copy = new Image();
       var next = function () { fetching = false; sharpen(); };
       fetching = true;

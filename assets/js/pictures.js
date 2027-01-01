@@ -8,6 +8,7 @@ window.OB_PICS = {
   'hero-group': ['A group of travellers at the Museum of the Future in Dubai', '50% 36%'],
   'dubai-group': ['A group of travellers at the Museum of the Future in Dubai', '50% 0%'],
   'dubai-museum': ['The silver ring of the Museum of the Future in Dubai', '46% 50%'],
+  'dubai-downtown': ['The Burj Khalifa above the towers of Downtown Dubai', '50% 0%'],
   'dubai-arch': ['The golden arch over Old Baladiya Street in Dubai at night', '50% 42%'],
   'dubai-frame': ['Gold letters on the wall of the Dubai Frame', '34% 62%'],
   'dubai-marina': ['Towers and palm trees at Dubai Marina', '44% 60%'],
@@ -46,7 +47,7 @@ window.OB_PICS = {
    each only when the photo itself is at least a tenth wider than that. */
 window.OB_SIZES = {
   'abidjan': [1080, 1185], 'accra-city': [1440, 658], 'ada-beach': [600, 1290], 'ada-gate': [1080, 1125], 'ada-river': [1440, 850], 'boti-trail': [1080, 1590],
-  'cape-door': [1038, 900], 'capetown-boulders': [1170, 1540], 'dubai-arch': [1440, 1400], 'dubai-dune': [1242, 2080], 'dubai-falcon': [720, 1280], 'dubai-frame': [1440, 845],
+  'cape-door': [1038, 900], 'capetown-boulders': [1170, 1540], 'dubai-arch': [1440, 1400], 'dubai-downtown': [3840, 2880], 'dubai-dune': [1242, 2080], 'dubai-falcon': [720, 1280], 'dubai-frame': [1440, 845],
   'dubai-group': [1296, 1918], 'dubai-marina': [960, 530], 'dubai-museum': [1440, 880], 'gemi-trail': [1080, 1260], 'ghana-hills': [1160, 1920], 'hero-abidjan': [1920, 1440],
   'hero-boti': [1920, 1351], 'hero-dune': [1920, 1440], 'hero-gate': [1920, 1373], 'hero-gemi': [1920, 1440], 'hero-group': [1920, 1739], 'hero-hills': [1920, 1440],
   'hero-joburg': [1920, 1359], 'hills-wide': [1920, 1739], 'johannesburg': [1170, 828], 'kakum-bridge': [923, 840], 'kakum-sign': [1440, 985], 'keta-hut': [1440, 830],
