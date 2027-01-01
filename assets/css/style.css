@@ -1207,42 +1207,42 @@ html:not(.js) .list__sift, html:not(.js) [data-ask], html:not(.js) [data-quick] 
 .list--end { padding-bottom: var(--sec); }
 .list--flush { padding-top: 0; padding-bottom: var(--sec); }
 
-/* ------------------------------------------------------------ previews
-   a tiny blurred copy of each photo, which shows until the photo itself is there */
-img[src$=".webp"] { background: #e9e0d8 50% 50% / cover no-repeat; }
-img[src$="/abidjan.webp"] { background-image: url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoQABIAPu1iqU2ppaOiMAgBMB2JYwC7O/7AgdYhKoNuIsJkgADKP9SoQFcoD9pUTeAXJ2gyyXCTzemGN0W2wTk/CQvyCUfrqSsqsyRO1cKKu5vXnEVtektDAXAhgAAA); background-position: 50% 34%; }
-img[src$="/accra-city.webp"] { background-image: url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAQCdASoQAAgAA4BaJbACdADu7zbzEADOHwKGvzL4SFYpEw8i7s5LZ7gZj7dYQYZi8L1Mn2k21diZ9+Eut6EtfTQ2QxXvp0vSN2ysIP2WhxZzdAAAAA==); background-position: 50% 40%; }
-img[src$="/ada-beach.webp"] { background-image: url(data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAACQBACdASoQACIAPt1apE2opSOiNUgBEBuJZACdL3+Cbf3wxamuLkQALojP0AAA/pAgHsOzgA2mZp/ALs4+s+kyOC/R5gcJIFfQPdb5Oj1T8/tW6LbDPPCycSLUQabdjvbCLtYFiarARd+7HvZgEUr2+8cij10+NczOmwZNN/OWjek7gAA=); background-position: 50% 78%; }
-img[src$="/ada-gate.webp"] { background-image: url(data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABwAwCdASoQABEAPu1iqU2ppaOiMAgBMB2JYwC7AB4JUw94GtAA/hlTVNaHISr2mwzI124qq8+AxP/7ggSrqXGzKNAR9CzANIxZTaTN5jVNU54PnZWnvkDF8wAAAA==); background-position: 50% 25%; }
-img[src$="/ada-river.webp"] { background-image: url(data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAACwAQCdASoQAAkAA4BaJQBOgBuevE8AAP7FxEp7O0q39kEE91+B7bzHWVwU4mIEXiGqKfxwAAA=); background-position: 74% 90%; }
-img[src$="/boti-trail.webp"] { background-image: url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABwAwCdASoQABgAPu1iqU2ppaOiMAgBMB2JQBOgA111OEiw4oAA/salezoCZpcQe7WDdTCrqG7D35dysNMtYRV79N9ax3sZXchyclg/4HDprQZYrUMDkl/u7qpRrb3BKauT58+NUCOCVg8AAAA=); background-position: 50% 19%; }
-img[src$="/cape-door.webp"] { background-image: url(data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwAgCdASoQAA4AA4BaJZQAD5DsodrwRnxvgAD+68HVbzYMiSKyM7h7P4noHMdviGwJn10w0Z91yNRf25TZJZ03ZLTRZnYDYshCfN2xdVZESZtAopbWsCi7rzAywyN9/VU/dzJUa7yXYEfSmatwucZyehxhHESQsAAAAA==); background-position: 50% 40%; }
-img[src$="/capetown-boulders.webp"] { background-image: url(data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JYwCdACDPvSouYADeXPewXblOE3tK7DjzzNJ3ZEpILG8q8A11itBqS3k4KclN/752ArCXxgBOIQ4IOdBEI60U9/v4AA==); background-position: 50% 45%; }
-img[src$="/dubai-arch.webp"] { background-image: url(data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAwAgCdASoQABAAA4BaJagCdH8AGCU02D1w3AD+0muxTFUOfCotdWyzn0QFTlXxV4ilHKXh4Vx+fiwkP+PQuTNOe3afhfS08AtejdIQdSvhl9KQs852tMyVUuxsICMSKJJvhdeqNoIwAA==); background-position: 50% 42%; }
-img[src$="/dubai-dune.webp"] { background-image: url(data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBACdASoQABsAPu1iqU2ppaQiMAgBMB2JZgCdMoAKRa/NbDmSHtPYAAD+uZl6z1xUfH7Rk8ZkeZBP3yE5B7y8GM0DOZmrz3EYdXIxkXgQHo3Y9okNEsDhy7z8B49L1u7dS39ZkUubbqonAUdGBTtZUjm3ZAXUE27Er53emPw8mrXZWTE4GcvTX2mWFrdmmAAAAA==); background-position: 50% 0%; }
-img[src$="/dubai-falcon.webp"] { background-image: url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoQABwAPu1krU6ppaSiMAgBMB2JbACdACHW3koIR+LzfTgA/cslSDkr7xTgQHlPKDNnV4n8OQYJBlwd0UoSN59dgmoj/vZsLPG9r4f8HVuZKoQkpntT00MDKLBYP7/B2+/osaWdhMT5yPDtC/mNm8AA); background-position: 50% 42%; }
-img[src$="/dubai-frame.webp"] { background-image: url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAkAA4BaJQBOgCIGyPgTAADeO2KF1QocUc4UDo4ZltnnFNdzH4CKBZj/RZi6cU/8ETIA0oAAAA==); background-position: 34% 62%; }
-img[src$="/dubai-group.webp"] { background-image: url(data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JQBibMZAP0T/L0e4G57a+AAD+0N6ZqHAtNSwfuV46oXQQJi9s/46LHuJRugZfUFMFo2krLy9lvtn/ibMkNjbV4QZ02fp6ZOQfDlv9JicRWZRXU8iOsz52Sa085JHiBXcN4FPXlCiybiZXgCSYDgYsIHNr43BESqvLcvwbd2x3+zhtemGQRgwrhjxuKRzYAV+YZCAAAAA=); background-position: 50% 0%; }
-img[src$="/dubai-marina.webp"] { background-image: url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAkAA4BaJYwCdAC1pM3WlgAA+5mEXdivvMAsahVrfQafnsmLDwDdGRMDIsu/ZTawhnUTcO2ozR0mH9Bhf1NStZz9QBnAYAA=); background-position: 44% 60%; }
-img[src$="/dubai-museum.webp"] { background-image: url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAoAA4BaJYwAAq8u3qsEJfAiQAD+5pTwWh7DbLoVVW/YW8Gzky1+/bJjQXRC9GCeylCqn2tZ49ievWKMHHouVKedPEkeue8o3TgA); background-position: 46% 50%; }
-img[src$="/gemi-trail.webp"] { background-image: url(data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoQABMAPu1iqU2ppaOiMAgBMB2JQBdgAy7rDBqoI/oQdmAA/qhSAxEkza+wEN+Z3Q2LWDaHlr5gzbVwHl+WUuff/c5DbFNXgBYWUs4vvLOrGdRREYs/FizaYYU0r1Sq0AA=); background-position: 50% 52%; }
-img[src$="/ghana-hills.webp"] { background-image: url(data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACwAwCdASoQABoAPu1iqk2ppaQiMAgBMB2JQBOmUAAuB34Sf1wmgAD3xbMP+kJXS/YNXgkntmiFWdE0VRVv+baN3dl3zCGLfa92qS7+t0ZRCOkYlPfXy8addTc+rMyttOLF6eIYwQP22wEXprggzuQSTq0tSdrf+xvR+Ab4B9Gr2kkfS+TnehcL699eAmMAAAA=); background-position: 50% 0%; }
-img[src$="/hero-abidjan.webp"] { background-image: url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAQCdASoQAAwAA4BaJZQCsACkZ5g8AADeJMeMvgDMwOCWAp95RDEUjszuXG2tVbsey4ULH2ZtuDRNFQQ7rsEJleNZgz45b0pBbOAA); background-position: 50% 40%; }
-img[src$="/hero-boti.webp"] { background-image: url(data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADwAQCdASoQAAsAA4BaJQBOgCPMuAyxEYAA4ix5na4GZbqT4v89TF5Oi+zTvojvzcI0ii0d3vuy78AA); background-position: 50% 40%; }
-img[src$="/hero-dune.webp"] { background-image: url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABQAgCdASoQAAwAA4BaJZgCdH8AFwYw2NW1DgAAofR5thvQ1gd3v8MAU12SwFJTWT0WzwzL81Ib86sJC9XLAk0EKU8yQ2JjJ1T5Y8NbPEAWckzsHkOAAA==); background-position: 56% 36%; }
-img[src$="/hero-gate.webp"] { background-image: url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQAgCdASoQAAsAA4BaJQBOj+AQWZfH+IKEwoAA+OVmjtO5FHyee4weimWL3OX90A88qCIKfoCsoprcmszd/eTBZUJc/v2QNqMmu374hsYumgtu7bQhikhbr7hXY1tHVAAAAA==); background-position: 50% 48%; }
-img[src$="/hero-gemi.webp"] { background-image: url(data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoQAAwAA4BaJbACdAD0FKfQAP5Z7rz1F8uNkrKrhsqrf0X3TjdjfN6+oTS8T3Aof/jb2kaXfZOsrLYAAAA=); background-position: 50% 44%; }
-img[src$="/hero-group.webp"] { background-image: url(data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAwAgCdASoQAA4AA4BaJQBdgMX650MwUzyZcAD+5pXWglQslAwYGXPS37w5NUPbhI6Bg8zC7IO2yz1A8sgdeyVX9qU63MCEX4anOU0g2/ZAoSJeZaEThd0AiYIKJUmngAA=); background-position: 50% 36%; }
-img[src$="/hero-hills.webp"] { background-image: url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwAgCdASoQAAwAA4BaJYwCdAEPS255QWOZgAD+thSgw/El1FIMqHJS6ov6he02QgDGgZ3HuVMlkrnrnDDPTe+5Zq+HMEkyC7xB3TDAQnNoSAAA); background-position: 50% 46%; }
-img[src$="/hero-joburg.webp"] { background-image: url(data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAQCdASoQAAsAA4BaJYgCdADPqFmfgAD963B0+RCPEFmt2/azWaoo5q+Ez6mjOkX44vCj8fu+IT8kA1NFQJuVNCn5xy3LPYsEbYygjhwafKwqJAA=); background-position: 50% 24%; }
-img[src$="/hills-wide.webp"] { background-image: url(data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQAgCdASoQAA4AA4BaJYwCdAEWmS9dovsAAPyvzD1FbT2iI3MOJUj5BfuAnNLLToBUu1O61DKPSx1R8C8jj92TgnvL+Hj+gG5o4gAA); background-position: 50% 36%; }
-img[src$="/johannesburg.webp"] { background-image: url(data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAQCdASoQAAsAA4BaJYgCdADPqFmfgAD963B0+RCPEFmt2/azWaoo5q+Ez6mjOkX44vCj8fu+IT8kA1NFQJuVNCn5xy3LPYsEbrH0CtuCC1IMeUgAAA==); background-position: 58% 34%; }
-img[src$="/kakum-bridge.webp"] { background-image: url(data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAQCdASoQAA8AA4BaJYwAIEAURw2eugAA/ZfpMw1d1i7tixQeuKWxKYbABdaBH2f/phKCdsNx84JLgd0bxn8veg9OqzJ/Mkve8jo7+VJNAAAA); background-position: 50% 50%; }
-img[src$="/kakum-sign.webp"] { background-image: url(data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAQCdASoQAAsAA4BaJQBOgBeQohXbMAD+qcQRgLJdT1xiisMfqQq4gOzjOYSSdE0a2QtD06wXSII0bOcxYyXNnIXvLlctX7Ibnh8v5JyrkaIE23dsQeYAAAA=); background-position: 50% 78%; }
-img[src$="/keta-hut.webp"] { background-image: url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADwAQCdASoQAAkAA4BaJYwCdADwg7rCtFAA/uUAVzxu/LWtR1GM/GbxW7rIfA/TZcKCxxuzk8W6zQTbSc54TN8fs2NPIAZqhrr33gU4QAA=); background-position: 56% 92%; }
-img[src$="/keta-night.webp"] { background-image: url(data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAwAA4BaJQBOgCK5q4rkeoAA/vRePRybwgTT4mHIStyqY7RSwA5SrwUlLtb4LKlNU0NxREgDsEApVQAAAA==); background-position: 50% 60%; }
-img[src$="/resort.webp"] { background-image: url(data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAAAQAgCdASoQAAwAA4BaJQBOgCPpdX9D7xq4AP7qFnvhj5aU5vFnLbOmeN8LHVfG5FxVgi3onTgDANvXxWI/GzIYJ5W6lqk/VZ+K33N+oAA=); background-position: 62% 60%; }
-img[src$="/safari-gate.webp"] { background-image: url(data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAABQAgCdASoQAAsAA4BaJQBOj+AQV5fH+IHG1QAA+OVmjf4W9g+a0CU3BHeo0JihmjorNMgaZbZjvteYsvJ6WBfE9/qCypTViLPULK1GIsT4Z/vnBUFDOYkLwzQr90mT8gAAAA==); background-position: 50% 48%; }
-img[src$="/shai-hills.webp"] { background-image: url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAQBACdASoQABUAPu1iqU2ppaOiMAgBMB2JYwCdMoACTfBVj1VQmUoXAAD4I9eVi/nZGu2H3R2tBYpOwrcweBTeO/YO89FYSSIYftKZMOqrHCzISLSQEN2eny5OQZBBWoSDq5+FJR/8kowQAAA=); background-position: 50% 62%; }
-img[src$="/volta-gemi.webp"] { background-image: url(data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JZgCw7Ayk840BBmhABxmAAPelFj3lH6k6AiVcziDRWqDw0GFLU7NmCfi7rFv2bvLMlfAua2Tl+RPScS8kqIwA); background-position: 50% 40%; }
-img[src$="/dubai-downtown.webp"] { background-image: url(data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAwAA4BaJQBdgCGrx+8jhgD+9+8s4vzNz+7EChpkE+wm11vhZWw2uH6PzsYOgH650ykgjAAAAA==); background-position: 50% 0%; }
+/* ------------------------------------------------- while a photo loads
+   its place has the main colour of the photo */
+img[src$=".webp"] { background-color: #e9e0d8; }
+img[src$="/abidjan.webp"] { background-color: #777875; }
+img[src$="/accra-city.webp"] { background-color: #948e81; }
+img[src$="/ada-beach.webp"] { background-color: #a6c8cc; }
+img[src$="/ada-gate.webp"] { background-color: #6a644f; }
+img[src$="/ada-river.webp"] { background-color: #a3b6ca; }
+img[src$="/boti-trail.webp"] { background-color: #857969; }
+img[src$="/cape-door.webp"] { background-color: #8c8992; }
+img[src$="/capetown-boulders.webp"] { background-color: #8d8a84; }
+img[src$="/dubai-arch.webp"] { background-color: #5a4b3b; }
+img[src$="/dubai-dune.webp"] { background-color: #7c7986; }
+img[src$="/dubai-falcon.webp"] { background-color: #77818b; }
+img[src$="/dubai-frame.webp"] { background-color: #8e8979; }
+img[src$="/dubai-group.webp"] { background-color: #5f5f60; }
+img[src$="/dubai-marina.webp"] { background-color: #7c888d; }
+img[src$="/dubai-museum.webp"] { background-color: #646d73; }
+img[src$="/gemi-trail.webp"] { background-color: #716b5c; }
+img[src$="/ghana-hills.webp"] { background-color: #808786; }
+img[src$="/hero-abidjan.webp"] { background-color: #898981; }
+img[src$="/hero-boti.webp"] { background-color: #7d7260; }
+img[src$="/hero-dune.webp"] { background-color: #897c7f; }
+img[src$="/hero-gate.webp"] { background-color: #706b5a; }
+img[src$="/hero-gemi.webp"] { background-color: #7c9ab7; }
+img[src$="/hero-group.webp"] { background-color: #626769; }
+img[src$="/hero-hills.webp"] { background-color: #757d75; }
+img[src$="/hero-joburg.webp"] { background-color: #918475; }
+img[src$="/hills-wide.webp"] { background-color: #859292; }
+img[src$="/johannesburg.webp"] { background-color: #918475; }
+img[src$="/kakum-bridge.webp"] { background-color: #4d5f58; }
+img[src$="/kakum-sign.webp"] { background-color: #768779; }
+img[src$="/keta-hut.webp"] { background-color: #605950; }
+img[src$="/keta-night.webp"] { background-color: #373127; }
+img[src$="/resort.webp"] { background-color: #605f58; }
+img[src$="/safari-gate.webp"] { background-color: #706b59; }
+img[src$="/shai-hills.webp"] { background-color: #838987; }
+img[src$="/volta-gemi.webp"] { background-color: #7d91a4; }
+img[src$="/dubai-downtown.webp"] { background-color: #b8b0aa; }

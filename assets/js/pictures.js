@@ -68,8 +68,8 @@ window.OB_PIC = function (name, o) {
   var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;'); };
   var copies = [540, 720, 900, 1200, 1920].filter(function (n) { return n * 1.1 <= w; }).concat(w).map(function (n) { return 'assets/img/' + (n < w ? n + '/' : '') + name + '.webp ' + n + 'w'; }).join(', ');
   var wide = function (vw, shape) { return Math.round(vw * Math.max(1, r / (shape || r))); }; /* a wide photo in a tall place runs over both sides */
-  /* Phones get a light copy first. motion.js puts the sharpest one (data-sharp) in its place when somebody looks at it. */
-  var lean = function (v) { return v > 150 ? Math.min(76, Math.round(v * .34)) : Math.min(52, Math.round(v * .47)); };
+  /* Phones get a lighter copy first, which already looks clear. motion.js puts the sharpest one (data-sharp) in its place when somebody looks at it. */
+  var lean = function (v) { return v > 150 ? 100 : Math.min(61, Math.round(v * .63)); };
   var full = wide(k[0], k[1]), desk = 'vw, ' + wide(k[2], k[3]) + 'vw"';
   var sizes = 'sizes="(max-width:809px) ' + lean(full) + desk + ' data-sharp="(max-width:809px) ' + full + desk, pos = o.pos || p[1];
   if (o.source) { return '<source media="(max-width:809px)" srcset="' + copies + '" sizes="' + lean(full) + 'vw" data-sharp="' + full + 'vw" width="' + w + '" height="' + s[1] + '">'; }

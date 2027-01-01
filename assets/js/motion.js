@@ -881,6 +881,10 @@
     var first = $('.hero__slides img, .banner img'), begun = false, begin = function () { /* right after the first photo, without waiting for the rest of the page */
       if (begun) { return; }
       begun = true;
+      $$('.hero__slides [data-srcset]').forEach(function (x) { /* the other opening photos */
+        x.srcset = x.getAttribute('data-srcset');
+        if (x.hasAttribute('data-src')) { x.src = x.getAttribute('data-src'); }
+      });
       var ahead = new IntersectionObserver(function (list) {
         list.forEach(function (x) { if (x.isIntersecting) { ahead.unobserve(x.target); x.target.loading = 'eager'; } });
       }, { rootMargin: '1200px 0px' });
