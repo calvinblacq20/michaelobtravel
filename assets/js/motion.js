@@ -290,7 +290,7 @@
       if (win.innerWidth < 810) { return video.getAttribute('data-phone'); }
       return win.innerWidth * (win.devicePixelRatio || 1) > 2000 ? video.getAttribute('data-uhd') : video.getAttribute('data-hd');
     }
-    function play() { var q = video.play(); if (q && q.catch) { q.catch(function (e) { if (e && e.name === 'NotAllowedError') { ask(); } }); } }
+    function play() { var q = video.play(); if (q && q.catch) { q.catch(function (e) { if (e && e.name === 'NotAllowedError' && film.getBoundingClientRect().top < win.innerHeight) { ask(); } }); } }
     function ask() { /* a phone in Low Power Mode will not start films by itself: a button does it */
       if (tap) { return; }
       tap = make('button', 'clip__play');
@@ -320,6 +320,21 @@
         }
         if (on) { play(); } else { video.pause(); }
       }, { rootMargin: (phone ? 1600 : 500) + 'px 0px' }).observe(reel);
+      /* iPhones stop a silent film that nobody can see yet and do not start it again. So ask when it is on screen,
+         and keep asking until it really moves. */
+      var timer = 0, last = -1, stuck = 0;
+      var check = function () {
+        if (!loaded || doc.hidden || tap) { return; }
+        if (video.currentTime !== last) { last = video.currentTime; stuck = 0; if (!video.paused) { return; } }
+        stuck += 1;
+        if (stuck > 12 && video.readyState < 2) { stuck = 0; video.load(); } /* nothing came for a long time: fetch it again */
+        else if (video.readyState > 2 && !video.paused && stuck > 2) { video.pause(); }
+        play();
+      };
+      new IntersectionObserver(function (l) {
+        win.clearInterval(timer);
+        if (l[l.length - 1].isIntersecting) { check(); timer = win.setInterval(check, 700); }
+      }).observe(film);
     }
 
     function draw(e) {
@@ -876,30 +891,44 @@
     });
   }
 
-  /* Photos load when they come near. Safari waits until they are almost on screen, so here they start well before that. */
-  if (win.IntersectionObserver) {
-    var first = $('.hero__slides img, .banner img'), begun = false, begin = function () { /* right after the first photo, without waiting for the rest of the page */
-      if (begun) { return; }
-      begun = true;
-      $$('.hero__slides [data-srcset]').forEach(function (x) { /* the other opening photos */
-        x.srcset = x.getAttribute('data-srcset');
-        if (x.hasAttribute('data-src')) { x.src = x.getAttribute('data-src'); }
-      });
-      var ahead = new IntersectionObserver(function (list) {
-        list.forEach(function (x) { if (x.isIntersecting) { ahead.unobserve(x.target); x.target.loading = 'eager'; } });
-      }, { rootMargin: '1200px 0px' });
-      $$('img[loading="lazy"]').forEach(function (img) { ahead.observe(img); });
-    };
-    if (!first || first.complete) { begin(); } else { first.addEventListener('load', begin); first.addEventListener('error', begin); }
-    win.addEventListener('load', begin);
-  }
+  /* Right after the first photo, every other photo starts to load, a few at a time and the nearest one first,
+     so that it is there before somebody scrolls to it. */
+  var photosLeft = 1, first = $('.hero__slides img, .banner img'), begun = false, begin = function () {
+    if (begun) { return; }
+    begun = true;
+    var rest = $$('img[loading="lazy"]'), busy = 0;
+    function far(img) { var r = img.getBoundingClientRect(); return r.top > win.innerHeight ? r.top - win.innerHeight : r.bottom < 0 ? -3 * r.bottom : 0; }
+    function more() {
+      rest = rest.filter(function (img) { return !img.complete; });
+      photosLeft = rest.length + busy;
+      if (!photosLeft) {
+        $$('.hero__slides [data-srcset]').forEach(function (x) { /* the other opening photos */
+          x.srcset = x.getAttribute('data-srcset');
+          if (x.hasAttribute('data-src')) { x.src = x.getAttribute('data-src'); }
+        });
+        return;
+      }
+      while (busy < 6 && rest.length) { load(rest.reduce(function (a, b) { return far(b) < far(a) ? b : a; })); }
+    }
+    function load(img) {
+      function done() { img.removeEventListener('load', done); img.removeEventListener('error', done); busy -= 1; more(); }
+      rest.splice(rest.indexOf(img), 1);
+      busy += 1;
+      img.addEventListener('load', done); img.addEventListener('error', done);
+      img.loading = 'eager';
+    }
+    more();
+  };
+  if (!first || first.complete) { begin(); } else { first.addEventListener('load', begin); first.addEventListener('error', begin); }
+  win.addEventListener('load', begin);
 
-  /* Phones show a light copy first. The sharpest copy of what is on screen follows, one at a time, and lets the film go first. */
+  /* Phones show a light copy first. The sharpest copy of what is on screen follows, one at a time,
+     when every photo of the page is there and the film runs. */
   if (phone && win.IntersectionObserver) {
     var queue = [], fetching = false, reelFilm = $('.reel__film video');
     var sharpen = function () {
       if (fetching || !queue.length) { return; }
-      if (!queue[0].complete || (reelFilm && reelFilm.src && !reelFilm.paused && reelFilm.readyState < 3)) { win.setTimeout(sharpen, 500); return; }
+      if (photosLeft || !queue[0].complete || (reelFilm && reelFilm.src && !reelFilm.paused && reelFilm.readyState < 3)) { win.setTimeout(sharpen, 500); return; }
       var img = queue.shift(), before = img.previousElementSibling, from = before && before.tagName === 'SOURCE' ? before : img, copy = new Image();
       var next = function () { fetching = false; sharpen(); };
       fetching = true;
