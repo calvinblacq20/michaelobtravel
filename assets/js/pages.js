@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Michael OB Travel & Tours: everything that is written from places.js.
+   MichaelOB Travel & Tours: everything that is written from places.js.
    The cards, the direct flights, the lists in the forms and the page of each place.
    Load it after places.js and pictures.js, and before motion.js.
    ========================================================================== */
@@ -85,8 +85,8 @@
   const [one, two] = p.shots, last = p.wide || (p.slides || []).find(s => !p.shots.includes(s) && s !== p.banner);
   const list = (a, cls = '') => `<ul class="more__list${cls}" data-in="y40 180 40 .4">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 
-  d.title = `${p.name} | Michael OB Travel & Tours`;
-  $('meta[name="description"]').content = `${p.line} ${fly ? 'Flight tickets' : 'Hotel bookings'} with Michael OB Travel & Tours.`;
+  d.title = `${p.name} | MichaelOB Travel & Tours`;
+  $('meta[name="description"]').content = `${p.line} ${fly ? 'Flight tickets' : 'Hotel bookings'} with MichaelOB Travel & Tours.`;
   main.innerHTML = `
     <section class="hero hero--tall on-dark" aria-label="${esc(p.name)}">
       <div class="hero__slides"><picture>${pic(small, { spot: 'hero', source: true })}${pic(p.banner, { spot: 'hero', eager: true, alt: '', css: `--at:${p.bannerPos};--at-phone:${at || '50% 50%'}` })}</picture></div>

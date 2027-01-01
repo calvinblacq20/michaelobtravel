@@ -1,4 +1,4 @@
-/* Michael OB Travel & Tours: motion and behaviour. Plain JavaScript, no libraries.
+/* MichaelOB Travel & Tours: motion and behaviour. Plain JavaScript, no libraries.
    Load places.js, pictures.js and pages.js first: they write the cards and lists this file sets in motion. */
 (function () {
   'use strict';

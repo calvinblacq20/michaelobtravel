@@ -55,3 +55,11 @@ test('every photo has a colour for slow connections', () => {
   runInNewContext(read('assets/js/pictures.js'), ctx);
   for (const name of Object.keys(ctx.window.OB_PICS)) assert.ok(css.includes(`img[src$="/${name}.webp"] { background-color: #`), name);
 });
+
+test('every page shows the email address and the opening hours', () => {
+  for (const page of pages) {
+    const html = read(page);
+    assert.ok(html.includes('href="mailto:opokum953@gmail.com"'), page);
+    assert.ok(html.includes('Monday to Sunday, 8am&nbsp;to&nbsp;6pm'), page);
+  }
+});

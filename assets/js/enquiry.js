@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Michael OB Travel & Tours: the booking bar and the enquiry form.
+   MichaelOB Travel & Tours: the booking bar and the enquiry form.
    Nothing is stored here. The form opens WhatsApp with the enquiry already written,
    and the traveller adds the screenshot and presses send. Load it after motion.js.
    ========================================================================== */
@@ -107,7 +107,7 @@
     return wrong;
   };
   const text = () => {
-    const what = { flight: 'a flight ticket', hotel: 'a hotel booking', both: 'a flight ticket and a hotel booking' }[kind()], L = [`Hello Michael OB, I would like ${what}.`];
+    const what = { flight: 'a flight ticket', hotel: 'a hotel booking', both: 'a flight ticket and a hotel booking' }[kind()], L = [`Hello MichaelOB, I would like ${what}.`];
     const add = (k, v) => { if (v) L.push(`${k}: ${v}`); };
     if (has('flight')) {
       L.push('', '*Flight*');

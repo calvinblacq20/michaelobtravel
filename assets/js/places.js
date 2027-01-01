@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Michael OB Travel & Tours: contact, direct flights and places.
+   MichaelOB Travel & Tours: contact, direct flights and places.
    This is the only file to open when a number, an airline or a place changes.
    (The phone number also stands in the footer and in a few texts of the pages.)
    ========================================================================== */
