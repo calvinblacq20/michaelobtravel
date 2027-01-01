@@ -47,7 +47,8 @@ test('every copy of every photo exists', () => {
   const ctx = { window: {} };
   runInNewContext(read('assets/js/pictures.js'), ctx);
   for (const name of Object.keys(ctx.window.OB_SIZES))
-    for (const [file] of ctx.window.OB_PIC(name, { spot: 'hero' }).matchAll(/assets\/img\/[\w/-]+\.webp/g)) assert.ok(existsSync(new URL(file, root)), file);
+    for (const o of [{ spot: 'hero' }, { spot: 'hero', source: true }])
+      for (const [file] of ctx.window.OB_PIC(name, o).matchAll(/assets\/img\/[\w/-]+\.(?:webp|avif)/g)) assert.ok(existsSync(new URL(file, root)), file);
 });
 
 test('every photo has a colour for slow connections', () => {
@@ -70,10 +71,11 @@ test('no page offers a place or a photo in Ghana', () => {
   assert.ok(window.OB.routes.every(r => r.land !== 'Ghana'));
 });
 
-test('every photo has its sharpest copy for phones, and the film has its moving picture', () => {
+test('every photo has its two copies for phones, and the film has its moving picture', () => {
   const box = {};
   runInNewContext(read('assets/js/pictures.js'), { window: box });
-  for (const name of Object.keys(box.OB_PICS)) assert.ok(existsSync(new URL(`assets/img/sharp/${name}.avif`, root)), name);
+  for (const name of [...Object.keys(box.OB_PICS), ...box.OB_TALL.map(n => n + '-tall')])
+    for (const kind of ['phone', 'sharp']) assert.ok(existsSync(new URL(`assets/img/${kind}/${name}.avif`, root)), `${kind}/${name}`);
   const moving = read('index.html').match(/data-moving="([^"]+)"/);
   assert.ok(moving && existsSync(new URL(moving[1], root)));
 });
