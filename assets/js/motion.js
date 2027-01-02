@@ -518,6 +518,7 @@
     }
     shift = 1; slide(true); level();
     if (doc.fonts && doc.fonts.ready) { doc.fonts.ready.then(level); }
+    win.addEventListener('letters', level);
     words.forEach(function (p, x) { p.setAttribute('aria-hidden', String(x !== 0)); });
     all.forEach(function (b, x) {
       b.addEventListener('click', function () { var d = (x % n - i + n) % n; if (d) { show(i + d); } });
@@ -910,17 +911,31 @@
   /* How wide a photo is on phones, in % of the screen: the first number of data-sharp */
   function across(img) { return parseInt(img.getAttribute('data-sharp').split(') ')[1], 10); }
 
+  /* Phones: both sets of letters travel after the scripts and the photos on screen. Until then the phone's own stand in
+     (see <head> and style.css), and then both change at once. */
+  var asked = false;
+  function letters() {
+    if (asked || !root.hasAttribute('data-letters')) { return; }
+    if (doc.readyState === 'loading') { doc.addEventListener('DOMContentLoaded', letters); return; }
+    asked = true;
+    function use() { root.removeAttribute('data-letters'); win.dispatchEvent(new Event('letters')); }
+    if (!doc.fonts || !doc.fonts.load || !win.Promise) { use(); return; }
+    Promise.all([doc.fonts.load('400 16px Jomolhari'), doc.fonts.load('300 16px "Anek Bangla"')]).then(use, use);
+  }
+
   /* Right after the first photo, every other photo of this screen size starts to load, a few at a time and the nearest one first,
      so that it is there before somebody scrolls to it. */
   var photosLeft = 1, first = $('.hero__slides img, .banner img'), begun = false, begin = function () {
     if (begun) { return; }
     begun = true;
-    var rest = $$('img[loading="lazy"]').filter(function (img) { return img.getClientRects().length; }), busy = 0;
+    $$('img[loading="lazy"]').forEach(function (img) { img.removeAttribute('fetchpriority'); }); /* they stood back only until the scripts and the first photo were there */
+    var rest = $$('img[loading="lazy"]').filter(function (img) { return img.getClientRects().length; }), busy = [];
     if (filmTurn) { rest.push(filmTurn.box); }
     function far(x) { var r = x.getBoundingClientRect(); return r.top > win.innerHeight ? r.top - win.innerHeight : r.bottom < 0 ? -3 * r.bottom : 0; }
     function more() {
       rest = rest.filter(function (img) { return !img.complete; });
-      photosLeft = rest.length + busy;
+      photosLeft = rest.length + busy.length;
+      if (!rest.concat(busy).some(function (x) { return x.tagName === 'IMG' && !far(x); })) { letters(); } /* no photo on screen is missing any more */
       if (!photosLeft) {
         $$('.hero__slides [data-srcset]').forEach(function (x) { /* the other opening photos */
           x.srcset = x.getAttribute('data-srcset');
@@ -929,13 +944,13 @@
         ahead();
         return;
       }
-      while (busy < 3 && rest.length) { load(rest.reduce(function (a, b) { return far(b) < far(a) ? b : a; })); }
+      while (busy.length < 3 && rest.length) { load(rest.reduce(function (a, b) { return far(b) < far(a) ? b : a; })); }
     }
     function load(x) {
       var img = filmTurn && x === filmTurn.box ? filmTurn.start() : x;
-      function done() { img.removeEventListener('load', done); img.removeEventListener('error', done); busy -= 1; more(); }
+      function done() { img.removeEventListener('load', done); img.removeEventListener('error', done); busy.splice(busy.indexOf(x), 1); more(); }
       rest.splice(rest.indexOf(x), 1);
-      busy += 1;
+      busy.push(x);
       img.addEventListener('load', done); img.addEventListener('error', done);
       if (img === x) { img.fetchPriority = far(x) ? 'auto' : 'high'; img.loading = 'eager'; }
     }
