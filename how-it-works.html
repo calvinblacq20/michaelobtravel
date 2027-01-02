@@ -20,10 +20,12 @@
 <link rel="icon" type="image/png" sizes="180x180" href="assets/img/favicon.png">
 <link rel="apple-touch-icon" href="assets/img/favicon.png">
 <style>@view-transition{navigation:auto}</style>
-<link rel="stylesheet" href="assets/css/style.css?v=20">
+<link rel="stylesheet" href="assets/css/style.css?v=21">
 <link rel="preload" href="assets/fonts/jomolhari-400.woff2" as="font" type="font/woff2" crossorigin media="(min-width:810px)">
 <link rel="preload" href="assets/fonts/anek-bangla-var.woff2" as="font" type="font/woff2" crossorigin media="(min-width:810px)">
-<script>document.documentElement.className='js';setTimeout(function(){if(!window.OBM)document.documentElement.className=''},5000)</script>
+<script>document.documentElement.className='js';setTimeout(function(){if(!window.OBM)document.documentElement.className=''},5000);
+/* Phones: the photos on screen load before the letters, which motion.js fetches afterwards. Whoever comes from another page of this site has them already. */
+if(matchMedia('(max-width:809px)').matches&&document.referrer.indexOf(location.origin)!==0)document.documentElement.setAttribute('data-letters','')</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -42,7 +44,7 @@
 
 <header class="head on-dark" data-head>
   <div class="head__in">
-    <a class="head__logo" href="index.html" aria-label="MichaelOB Travel &amp; Tours, home page"><img src="assets/img/logo-light.svg" width="244" height="106" alt=""><img src="assets/img/logo-dark.svg" width="244" height="106" alt=""></a>
+    <a class="head__logo" href="index.html" aria-label="MichaelOB Travel &amp; Tours, home page"><img src="assets/img/logo-light.svg" width="244" height="106" alt=""><img fetchpriority="low" src="assets/img/logo-dark.svg" width="244" height="106" alt=""></a>
     <div class="head__right">
       <a class="head__link label" href="enquire.html">Send enquiry</a>
       <button class="head__bar" type="button" data-open aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
@@ -103,9 +105,9 @@
 
 <section class="duo" data-px-box>
   <div class="duo__in">
-    <div class="duo__a frame" data-px="mid 70 -70 .17"><picture class="pic"><source type="image/avif" media="(max-width:809px)" srcset="assets/img/phone/joburg-skyline.avif" width="3840" height="2325"><img src="assets/img/joburg-skyline.webp" srcset="assets/img/540/joburg-skyline.webp 540w, assets/img/720/joburg-skyline.webp 720w, assets/img/900/joburg-skyline.webp 900w, assets/img/1200/joburg-skyline.webp 1200w, assets/img/1920/joburg-skyline.webp 1920w, assets/img/joburg-skyline.webp 3840w" sizes="(max-width:809px) 41vw, 75vw" data-sharp="(max-width:809px) 118vw, 75vw" width="3840" height="2325" alt="The skyline of Johannesburg in golden evening light" class="fill" style="--at:50% 50%" loading="lazy" decoding="async"></picture></div>
+    <div class="duo__a frame" data-px="mid 70 -70 .17"><picture class="pic"><source type="image/avif" media="(max-width:809px)" srcset="assets/img/phone/joburg-skyline.avif" width="3840" height="2325"><img fetchpriority="low" src="assets/img/joburg-skyline.webp" srcset="assets/img/540/joburg-skyline.webp 540w, assets/img/720/joburg-skyline.webp 720w, assets/img/900/joburg-skyline.webp 900w, assets/img/1200/joburg-skyline.webp 1200w, assets/img/1920/joburg-skyline.webp 1920w, assets/img/joburg-skyline.webp 3840w" sizes="(max-width:809px) 41vw, 75vw" data-sharp="(max-width:809px) 118vw, 75vw" width="3840" height="2325" alt="The skyline of Johannesburg in golden evening light" class="fill" style="--at:50% 50%" loading="lazy" decoding="async"></picture></div>
     <div class="duo__side" data-px="mid -70 70 .17">
-      <div class="duo__b frame"><picture class="pic"><source type="image/avif" media="(max-width:809px)" srcset="assets/img/phone/london.avif" width="3840" height="2560"><img src="assets/img/london.webp" srcset="assets/img/540/london.webp 540w, assets/img/720/london.webp 720w, assets/img/900/london.webp 900w, assets/img/1200/london.webp 1200w, assets/img/1920/london.webp 1920w, assets/img/london.webp 3840w" sizes="(max-width:809px) 41vw, 41vw" data-sharp="(max-width:809px) 107vw, 41vw" width="3840" height="2560" alt="Big Ben and the Houses of Parliament beside the Thames in London" class="fill" style="--at:76% 50%" loading="lazy" decoding="async"></picture></div>
+      <div class="duo__b frame"><picture class="pic"><source type="image/avif" media="(max-width:809px)" srcset="assets/img/phone/london.avif" width="3840" height="2560"><img fetchpriority="low" src="assets/img/london.webp" srcset="assets/img/540/london.webp 540w, assets/img/720/london.webp 720w, assets/img/900/london.webp 900w, assets/img/1200/london.webp 1200w, assets/img/1920/london.webp 1920w, assets/img/london.webp 3840w" sizes="(max-width:809px) 41vw, 41vw" data-sharp="(max-width:809px) 107vw, 41vw" width="3840" height="2560" alt="Big Ben and the Houses of Parliament beside the Thames in London" class="fill" style="--at:76% 50%" loading="lazy" decoding="async"></picture></div>
       <blockquote class="duo__q"><p class="h6">Full payment validates full commitment in getting your work done.</p><footer class="small">For every booking</footer></blockquote>
     </div>
   </div>
@@ -147,11 +149,11 @@
     </ul>
 </div></section>
 <section class="band band--mid frame on-dark" data-px-box aria-label="Good to know">
-  <div class="band__pic"><picture class="pic"><source type="image/avif" media="(max-width:809px)" srcset="assets/img/phone/ethiopia.avif" width="3840" height="2560"><img src="assets/img/ethiopia.webp" srcset="assets/img/540/ethiopia.webp 540w, assets/img/720/ethiopia.webp 720w, assets/img/900/ethiopia.webp 900w, assets/img/1200/ethiopia.webp 1200w, assets/img/1920/ethiopia.webp 1920w, assets/img/ethiopia.webp 3840w" sizes="(max-width:809px) 41vw, 108vw" data-sharp="(max-width:809px) 113vw, 108vw" width="3840" height="2560" alt="" class="band__img" style="--at:68% 62%" loading="lazy" decoding="async" data-px="frame .17"></picture></div>
+  <div class="band__pic"><picture class="pic"><source type="image/avif" media="(max-width:809px)" srcset="assets/img/phone/ethiopia.avif" width="3840" height="2560"><img fetchpriority="low" src="assets/img/ethiopia.webp" srcset="assets/img/540/ethiopia.webp 540w, assets/img/720/ethiopia.webp 720w, assets/img/900/ethiopia.webp 900w, assets/img/1200/ethiopia.webp 1200w, assets/img/1920/ethiopia.webp 1920w, assets/img/ethiopia.webp 3840w" sizes="(max-width:809px) 41vw, 108vw" data-sharp="(max-width:809px) 113vw, 108vw" width="3840" height="2560" alt="" class="band__img" style="--at:68% 62%" loading="lazy" decoding="async" data-px="frame .17"></picture></div>
   <blockquote class="quote" data-in="y100 180 40 .2"><div><p class="h5">Book for me and I will pay when I land safely” won’t be accepted.</p><footer class="small">For every ticket</footer></div></blockquote>
   <div class="band__duo" aria-hidden="true">
-    <img src="assets/img/frame-park.webp" srcset="assets/img/540/frame-park.webp 540w, assets/img/720/frame-park.webp 720w, assets/img/900/frame-park.webp 900w, assets/img/1200/frame-park.webp 1200w, assets/img/1920/frame-park.webp 1920w, assets/img/frame-park.webp 3840w" sizes="(max-width:809px) 21vw, 34vw" data-sharp="(max-width:809px) 34vw, 34vw" width="3840" height="3501" alt="" style="--at:50% 70%" loading="lazy" decoding="async">
-    <img src="assets/img/marina-sunset.webp" srcset="assets/img/540/marina-sunset.webp 540w, assets/img/720/marina-sunset.webp 720w, assets/img/900/marina-sunset.webp 900w, assets/img/1200/marina-sunset.webp 1200w, assets/img/1920/marina-sunset.webp 1920w, assets/img/marina-sunset.webp 3840w" sizes="(max-width:809px) 23vw, 37vw" data-sharp="(max-width:809px) 37vw, 37vw" width="3840" height="2560" alt="" style="--at:60% 60%" loading="lazy" decoding="async">
+    <img fetchpriority="low" src="assets/img/frame-park.webp" srcset="assets/img/540/frame-park.webp 540w, assets/img/720/frame-park.webp 720w, assets/img/900/frame-park.webp 900w, assets/img/1200/frame-park.webp 1200w, assets/img/1920/frame-park.webp 1920w, assets/img/frame-park.webp 3840w" sizes="(max-width:809px) 21vw, 34vw" data-sharp="(max-width:809px) 34vw, 34vw" width="3840" height="3501" alt="" style="--at:50% 70%" loading="lazy" decoding="async">
+    <img fetchpriority="low" src="assets/img/marina-sunset.webp" srcset="assets/img/540/marina-sunset.webp 540w, assets/img/720/marina-sunset.webp 720w, assets/img/900/marina-sunset.webp 900w, assets/img/1200/marina-sunset.webp 1200w, assets/img/1920/marina-sunset.webp 1920w, assets/img/marina-sunset.webp 3840w" sizes="(max-width:809px) 23vw, 37vw" data-sharp="(max-width:809px) 37vw, 37vw" width="3840" height="2560" alt="" style="--at:60% 60%" loading="lazy" decoding="async">
   </div>
 </section>
 <!-- Questions -->
@@ -191,7 +193,7 @@
 <footer>
   <section class="foot__top" aria-label="Contact">
     <div class="foot__pic frame" data-in="o 100 40 .2">
-      <picture class="pic"><source type="image/avif" media="(max-width:809px)" srcset="assets/img/phone/cape-town.avif" width="3840" height="2160"><img src="assets/img/cape-town.webp" srcset="assets/img/540/cape-town.webp 540w, assets/img/720/cape-town.webp 720w, assets/img/900/cape-town.webp 900w, assets/img/1200/cape-town.webp 1200w, assets/img/1920/cape-town.webp 1920w, assets/img/cape-town.webp 3840w" sizes="(max-width:809px) 41vw, 70vw" data-sharp="(max-width:809px) 129vw, 70vw" width="3840" height="2160" alt="" class="fill" style="--at:50% 50%" loading="lazy" decoding="async"></picture>
+      <picture class="pic"><source type="image/avif" media="(max-width:809px)" srcset="assets/img/phone/cape-town.avif" width="3840" height="2160"><img fetchpriority="low" src="assets/img/cape-town.webp" srcset="assets/img/540/cape-town.webp 540w, assets/img/720/cape-town.webp 720w, assets/img/900/cape-town.webp 900w, assets/img/1200/cape-town.webp 1200w, assets/img/1920/cape-town.webp 1920w, assets/img/cape-town.webp 3840w" sizes="(max-width:809px) 41vw, 70vw" data-sharp="(max-width:809px) 129vw, 70vw" width="3840" height="2160" alt="" class="fill" style="--at:50% 50%" loading="lazy" decoding="async"></picture>
       <h2 class="h2">Talk To Me</h2>
     </div>
     <div class="foot__rows">
@@ -238,10 +240,10 @@
   </div>
 </footer>
 
-<script src="assets/js/places.js?v=20"></script>
-<script src="assets/js/pictures.js?v=20"></script>
-<script src="assets/js/pages.js?v=20"></script>
-<script src="assets/js/motion.js?v=20"></script>
-<script src="assets/js/enquiry.js?v=20"></script>
+<script src="assets/js/places.js?v=21"></script>
+<script src="assets/js/pictures.js?v=21"></script>
+<script src="assets/js/pages.js?v=21"></script>
+<script src="assets/js/motion.js?v=21"></script>
+<script src="assets/js/enquiry.js?v=21"></script>
 </body>
 </html>
