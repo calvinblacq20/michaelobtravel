@@ -7,8 +7,20 @@
 @font-face { font-family: "Jomolhari"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/jomolhari-400.woff2") format("woff2"); }
 @font-face { font-family: "Anek Bangla"; font-weight: 100 800; font-style: normal; font-display: swap; src: url("../fonts/anek-bangla-var.woff2") format("woff2"); }
 /* While those two are on their way, the letters of the phone or computer stand in for them, made equally wide, so that no line moves when they arrive */
-@font-face { font-family: "Serif first"; src: local("Times New Roman"), local("TimesNewRomanPSMT"); size-adjust: 112.5%; }
-@font-face { font-family: "Sans first"; src: local("Helvetica Neue"), local("HelveticaNeue"), local("Arial"), local("ArialMT"); size-adjust: 92%; }
+@font-face { font-family: "Serif first"; src: local("Times New Roman"), local("TimesNewRomanPSMT"); size-adjust: 112%; }
+@font-face { font-family: "Serif droid"; src: local("Noto Serif"), local("NotoSerif"), local("NotoSerif-Regular"); size-adjust: 93.5%; } /* Android has no Times */
+@font-face { font-family: "Sans first"; font-weight: 300; src: local("HelveticaNeue-Light"), local("Helvetica Neue Light"), local("Roboto Light"), local("Roboto-Light"), local("Helvetica Neue"), local("HelveticaNeue"), local("Arial"), local("ArialMT"), local("Roboto"); size-adjust: 92%; }
+@font-face { font-family: "Sans first"; font-weight: 400; src: local("Helvetica Neue"), local("HelveticaNeue"), local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular"); size-adjust: 92%; }
+@font-face { font-family: "Caps first"; src: local("Helvetica Neue"), local("HelveticaNeue"), local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular"); size-adjust: 81.5%; } /* capitals are narrower in Anek Bangla */
+/* Phones use only these stand-ins until motion.js has fetched the other two: there the photos on screen come first */
+@media (max-width: 809px) {
+  :root[data-letters] {
+    --serif: "Serif first", "Serif droid", "Times New Roman", Georgia, serif;
+    --sans: "Sans first", "Helvetica Neue", Arial, sans-serif;
+    --caps: "Caps first", "Helvetica Neue", Arial, sans-serif;
+  }
+  :root[data-letters] .proof .label { letter-spacing: .2px; } /* two full lines, which would become three */
+}
 
 :root {
   --brown: #6d3207;
@@ -20,8 +32,9 @@
   --bar: #e0d1c3;
   --foot: #43301f;
 
-  --serif: "Jomolhari", "Serif first", "Times New Roman", Georgia, serif;
+  --serif: "Jomolhari", "Serif first", "Serif droid", "Times New Roman", Georgia, serif;
   --sans: "Anek Bangla", "Sans first", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --caps: "Anek Bangla", "Caps first", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 
   --pad: 40px;
   --sec: 150px;
@@ -115,8 +128,8 @@ a { color: inherit; }
 .h5 { font-size: var(--h5); line-height: var(--h5l); }
 .h6 { font-size: var(--h6); line-height: var(--h6l); }
 
-.label { font-size: 16px; line-height: 26px; font-weight: 400; letter-spacing: .64px; text-transform: uppercase; }
-.small { font-size: 14px; line-height: 18px; font-weight: 400; letter-spacing: .56px; text-transform: uppercase; }
+.label { font-family: var(--caps); font-size: 16px; line-height: 26px; font-weight: 400; letter-spacing: .64px; text-transform: uppercase; }
+.small { font-family: var(--caps); font-size: 14px; line-height: 18px; font-weight: 400; letter-spacing: .56px; text-transform: uppercase; }
 
 :focus-visible { outline: 2px solid var(--brown); outline-offset: 4px; }
 .on-dark :focus-visible, .menu :focus-visible, .box :focus-visible, .foot__bot :focus-visible { outline-color: #fff; }
@@ -1085,7 +1098,7 @@ input[type="date"] { min-width: 0; }
 .foot__nav b span::after { content: attr(data-t); display: block; color: #fff; }
 .foot__nav a:hover b span { transform: translateY(-26px); }
 .foot__end { margin-top: 39px; padding: 40px var(--pad) 0; border-top: 1px solid var(--foot); text-align: center; color: var(--cream); }
-.foot__end p { text-transform: none; }
+.foot__end p { text-transform: none; font-family: var(--sans); }
 .foot__end p + p { margin-top: 4px; }
 
 @media (max-width: 1199px) {
