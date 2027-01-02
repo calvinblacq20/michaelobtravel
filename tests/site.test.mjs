@@ -5,7 +5,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const root = new URL('../', import.meta.url), read = p => readFileSync(new URL(p, root), 'utf8');
-const pages = readdirSync(root).filter(f => f.endsWith('.html'));
+const pages = readdirSync(root).filter(f => f.endsWith('.html') && f !== '404.html');
 const window = {};
 runInNewContext(read('assets/js/places.js'), { window });
 const { places, contact } = window.OB;
@@ -54,7 +54,7 @@ test('every copy of every photo exists', () => {
 test('every photo has a colour for slow connections', () => {
   const ctx = { window: {} }, css = read('assets/css/style.css');
   runInNewContext(read('assets/js/pictures.js'), ctx);
-  for (const name of Object.keys(ctx.window.OB_PICS)) assert.ok(css.includes(`img[src$="/${name}.webp"] { background-color: #`), name);
+  for (const name of Object.keys(ctx.window.OB_PICS)) assert.match(css, new RegExp(`img\\[src\\$="/${name}\\.webp"\\] \\{[^}]*background-color: #`), name);
 });
 
 test('every page shows the email address and the opening hours', () => {
@@ -78,4 +78,22 @@ test('every photo has its two copies for phones, and the film has its moving pic
     for (const kind of ['phone', 'sharp']) assert.ok(existsSync(new URL(`assets/img/${kind}/${name}.avif`, root)), `${kind}/${name}`);
   const moving = read('index.html').match(/data-moving="([^"]+)"/);
   assert.ok(moving && existsSync(new URL(moving[1], root)));
+});
+
+test('no photo is left on the server that the site does not use', () => {
+  const ctx = { window: {} };
+  runInNewContext(read('assets/js/pictures.js'), ctx);
+  const known = new Set([...Object.keys(ctx.window.OB_PICS), ...ctx.window.OB_TALL.map(n => `${n}-tall`)]);
+  for (const dir of ['', '540/', '720/', '900/', '1200/', '1920/', 'phone/', 'sharp/'])
+    for (const f of readdirSync(new URL(`assets/img/${dir}`, root)).filter(f => /\.(webp|jpg|avif)$/.test(f))) assert.ok(known.has(f.replace(/\.\w+$/, '')), dir + f);
+});
+
+test('the business details for search engines can be read and agree with the site', () => {
+  const ld = JSON.parse(read('index.html').match(/<script type="application\/ld\+json">([^]*?)<\/script>/)[1]);
+  assert.equal(ld.telephone, `+${contact.whatsapp}`);
+  assert.ok(read('index.html').includes(ld.email));
+});
+
+test('the page for wrong addresses works at any depth', () => {
+  for (const [, ref] of read('404.html').matchAll(/(?:href|src)="([^"]+)"/g)) assert.match(ref, /^(https:|tel:)/);
 });
