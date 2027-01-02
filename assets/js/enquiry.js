@@ -103,24 +103,24 @@
     need(E.name, !said(E.name)); need(E.phone, E.phone.value.replace(/\D/g, '').length < 9); need(E.sure, !E.sure.checked);
     return wrong;
   };
+  /* The enquiry as a short letter. WhatsApp links carry plain text only: *bold* is the one piece of styling it knows */
   const text = () => {
-    const what = { flight: 'a flight ticket', hotel: 'a hotel booking', both: 'a flight ticket and a hotel booking' }[kind()], L = [`Hello MichaelOB, I would like ${what}.`];
-    const add = (k, v) => { if (v) L.push(`${k}: ${v}`); };
+    const trip = { flight: 'Flight', hotel: 'Hotel', both: 'Flight and Hotel' }[kind()];
+    const L = ['*MICHAEL OB TRAVEL & TOURS*', `${trip} Enquiry`, '', 'Dear Michael OB,', ''];
     if (has('flight')) {
-      L.push('', '*Flight*');
-      add('From', said(E.start)); add('To', said(E.goal)); add('Leaving', M.nice(E.from.value)); add('Coming back', E.to.value ? M.nice(E.to.value) : 'One way');
-      add('Airlines I prefer', `${air('air1')}, ${air('air2')}`); add('Price I found', said(E.cost));
+      const back = E.to.value, price = said(E.cost);
+      L.push(`I would like to request a price for a ${back ? 'return' : 'one-way'} flight from *${said(E.start)}* to *${said(E.goal)}*, leaving on *${M.nice(E.from.value)}*${back ? ` and coming back on *${M.nice(back)}*` : ''}. The booking is for ${E.people.value}.`, '');
+      L.push(`My preferred airlines are ${air('air1')} and ${air('air2')}.${price ? ` The price I found is ${price}.` : ''}`, '');
     }
     if (has('hotel')) {
-      const n = Math.round((utc(E.out.value) - utc(E.in.value)) / 864e5);
-      L.push('', '*Hotel*');
-      add('City', said(E.city)); add('Check in', M.nice(E.in.value)); add('Check out', `${M.nice(E.out.value)} (${n} ${n > 1 ? 'nights' : 'night'})`);
-      hotels.forEach((h, k) => add(`Hotel ${k + 1}`, said(h))); add('Price I found', said(E.rate));
+      const n = Math.round((utc(E.out.value) - utc(E.in.value)) / 864e5), price = said(E.rate);
+      L.push(`I would ${has('flight') ? 'also ' : ''}like to request a price for a hotel in *${said(E.city)}*, from *${M.nice(E.in.value)}* to *${M.nice(E.out.value)}* (${n} ${n > 1 ? 'nights' : 'night'})${has('flight') ? '' : `, for ${E.people.value}`}. The hotels I like are:`);
+      hotels.forEach((h, k) => L.push(`${k + 1}. ${said(h)}`));
+      if (price) L.push('', `The price I found is ${price}.`);
+      L.push('');
     }
-    L.push('');
-    add('Travellers', E.people.value); add('Name', said(E.name)); add('Phone', said(E.phone));
-    if (said(E.message)) L.push('', said(E.message));
-    L.push('', 'I am adding the screenshot of the price here. I understand that full payment is needed before you book.');
+    if (said(E.message)) L.push(said(E.message), '');
+    L.push('I am attaching a screenshot of the price, and I understand that full payment is needed before you book.', '', 'Kind regards,', `*${said(E.name)}*`, said(E.phone));
     return L.join('\n');
   };
   const ok = $('.ask__ok', f);
